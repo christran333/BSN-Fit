@@ -25,7 +25,7 @@ export default function Print() {
           </div>
           {SLIDES.map(({ id, theme, Body }, i) => (
             <div className="print-page" key={id} style={{ width: w, height: 1080 * s }}>
-              <section className={`slide theme-${theme}`} style={{ transform: `scale(${s})` }}>
+              <section className={`slide theme-${theme}`} style={{ width: 1920, height: 1080, transform: `scale(${s})` }}>
                 <Body />
               </section>
               <span className="print-n">{i + 1}</span>

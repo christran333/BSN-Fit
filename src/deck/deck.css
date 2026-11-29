@@ -19,12 +19,12 @@
 }
 
 /* ── deck shell ─────────────────────────────────────────────── */
-.deck { position: fixed; inset: 0; background: #000; overflow: hidden; color: var(--ink); transition: background 0.4s; }
-.deck.theme-light { background: #e9e9e7; }
-.deck.theme-paper { background: #e6e6e3; }
-.deck.theme-red { background: #8d0b20; }
+.deck { position: fixed; inset: 0; background: var(--k); overflow: hidden; color: var(--ink); transition: background 0.38s; }
+.deck.theme-light { background: var(--w); }
+.deck.theme-paper { background: var(--paper); }
+.deck.theme-red { background: var(--red); }
 .canvas { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
-.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: top left; }
+.slide { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; transform-origin: top left; }
 .slide.theme-light { background: var(--w); color: var(--ink); }
 .slide.theme-paper { background: var(--paper); color: var(--ink); }
 .slide.theme-dark { background: var(--k); color: #fff; }
@@ -53,7 +53,7 @@
 .dots button:hover::after { background: rgba(255, 255, 255, 0.7); }
 .dots button.sec::after { background: rgba(255, 77, 100, 0.85); }
 .dots button.on::after { width: 14px; margin-left: -7px; background: #fff; }
-.count { font-variant-numeric: tabular-nums; padding: 0 8px 0 4px; letter-spacing: 0.02em; }
+.count { white-space: nowrap; font-variant-numeric: tabular-nums; padding: 0 8px 0 4px; letter-spacing: 0.02em; }
 .count em { font-style: normal; opacity: 0.5; }
 .d-progress { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; z-index: 19; }
 .d-progress i { display: block; height: 100%; background: var(--red); transform-origin: left; }
@@ -83,7 +83,8 @@ kbd { font: 600 0.85em/1 'Inter Variable', Inter, system-ui, sans-serif; padding
 .theme-dark .foot-note { color: var(--mute-d); }
 
 /* ── layout ─────────────────────────────────────────────────── */
-.pad { position: absolute; inset: 0; padding: 104px 128px 96px; box-sizing: border-box; }
+.pad { position: absolute; inset: 0; padding: calc(104px + var(--ey, 0px)) max(128px, calc((100% - 2040px) / 2)) calc(96px + var(--ey, 0px)); box-sizing: border-box; }
+/* taller-than-16:9 screens: the background fills, the content block stays 1080 tall and centred */
 .col { display: flex; flex-direction: column; }
 .grow { flex: 1; }
 .split { display: grid; grid-template-columns: 1fr auto; gap: 96px; align-items: center; }
@@ -142,12 +143,12 @@ kbd { font: 600 0.85em/1 'Inter Variable', Inter, system-ui, sans-serif; padding
 .pt-ic { width: 72px; height: 72px; border-radius: 20px; background: #f3f3f1; color: var(--red); display: grid; place-items: center; flex: none; }
 
 /* ── 03 tools ───────────────────────────────────────────────── */
-.tools { display: flex; justify-content: space-between; margin-top: 72px; }
+.tools { display: flex; justify-content: space-between; margin-top: 72px; width: 1664px; align-self: center; }
 .tool { display: flex; flex-direction: column; gap: 6px; padding-top: 0; }
 .tool-ic { width: 104px; height: 104px; border-radius: 28px; background: #f3f3f1; display: grid; place-items: center; margin-bottom: 22px; color: var(--ink); }
 .tool b { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
 .tool span:last-child { font-size: 24px; color: var(--mute); }
-.tool-lines { display: block; margin-top: 18px; overflow: visible; }
+.tool-lines { display: block; margin-top: 18px; overflow: visible; align-self: center; flex: none; }
 .tool-lines path { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 2 0; }
 .tool-lines .node { fill: var(--red); transform-box: fill-box; transform-origin: center; }
 .banner { display: flex; align-items: center; gap: 22px; margin-top: 26px; padding: 30px 40px; border-radius: 22px; background: var(--k); color: #fff; font-size: 32px; letter-spacing: -0.01em; }
@@ -326,7 +327,7 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 .cmp-r b { font-weight: 700; letter-spacing: -0.015em; }
 
 /* ── 11 film ────────────────────────────────────────────────── */
-.film { padding-top: 84px; }
+.film { padding-top: calc(84px + var(--ey, 0px)); }
 .film .d-h2 { font-size: 72px; }
 .film-box { position: relative; margin-top: 40px; align-self: center; width: 1520px; aspect-ratio: 2624 / 1360; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 60px 100px -40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.05); }
 .film-box video { width: 100%; height: 100%; display: block; object-fit: cover; }

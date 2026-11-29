@@ -13,16 +13,27 @@ const indexFrom = (path) => {
   return Number.isFinite(n) ? Math.min(Math.max(n, 1), N) - 1 : 0;
 };
 
-/** 1920×1080 canvas, scaled to fit the window (letterboxed) */
-function useCanvasScale() {
-  const calc = () => Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-  const [s, setS] = useState(calc);
+/** The canvas takes the window's shape so slides fill the whole screen
+    (16:10 MacBooks, 4K, ultrawide). Designed at 1080 tall × 1920 wide;
+    extra room goes to the layout. Beyond 4:3 or 2.4:1 it stops growing and
+    the deck background (same color as the slide) fills the rest. */
+const BASE = 16 / 9;
+const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+function useCanvas() {
+  const calc = () => {
+    const vw = window.innerWidth, vh = window.innerHeight, a = vw / vh;
+    const w = 1920 * clamp(a / BASE, 1, 2.4 / BASE);
+    const h = 1080 * clamp(BASE / a, 1, BASE / (4 / 3));
+    return { w, h, s: Math.min(vw / w, vh / h) };
+  };
+  const [c, setC] = useState(calc);
   useLayoutEffect(() => {
-    const on = () => setS(calc());
+    const on = () => setC(calc());
     window.addEventListener('resize', on);
-    return () => window.removeEventListener('resize', on);
+    document.addEventListener('fullscreenchange', on);
+    return () => { window.removeEventListener('resize', on); document.removeEventListener('fullscreenchange', on); };
   }, []);
-  return s;
+  return c;
 }
 
 const toggleFullscreen = () => {
@@ -42,7 +53,7 @@ export default function Deck() {
 
   if (!seeded) { seeded = true; store.scenario(DEMO_TOKEN, 'first', false); }
 
-  const scale = useCanvasScale();
+  const canvas = useCanvas();
   const [demo, setDemo] = useState(false); // a live phone has the keyboard
   const [idle, setIdle] = useState(false);
 
@@ -95,7 +106,7 @@ export default function Deck() {
     <DeckCtl.Provider value={ctl}>
       <MotionConfig reducedMotion="user">
         <div className={`deck theme-${slide.theme}${idle ? ' idle' : ''}`}>
-          <div className="canvas" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+          <div className="canvas" style={{ width: canvas.w, height: canvas.h, '--ey': `${(canvas.h - 1080) / 2}px`, transform: `translate(-50%, -50%) scale(${canvas.s})` }}>
             <AnimatePresence initial={false} custom={dir}>
               <motion.section
                 key={slide.id}
