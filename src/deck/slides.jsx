@@ -363,8 +363,8 @@ function WireScore() {
 const PIVOTS = [
   { n: 1, t: 'Camera → reference', why: 'Privacy and accuracy doubts.', src: 'Critique and testing', V1: WireCamera, v2: `/r/${DEMO_TOKEN}`, v2cap: 'Starts from a size and brand they know' },
   { n: 2, t: 'Score → reasoning', why: 'Users asked what the % meant.', src: 'Usability testing', V1: WireScore, v2: '/r/sofia-k2r/done', v2cap: 'A size and the reasons, in plain words. No uncertain percentage.' },
-  { n: 3, t: 'Generic → tailored', why: 'Seven typed measurements nobody knows. Repeat orders and kids’ growth need their own paths.', src: 'Research', V1img: 'v1-dung-finder.webp', v1cap: 'Measurement fit finder, desktop', v2: '/r/mia-7kq', v2cap: 'A parent gets a growth check instead' },
-  { n: 4, t: 'Setup → triage', why: 'Setup felt long; coaches need “Needs a look”.', src: 'Usability testing', V1img: 'v1-org-setup.webp', v1cap: 'Desktop setup, one long form', v2: '/coach', v2cap: 'The roster leads with who needs a look' },
+  { n: 3, t: 'Generic → tailored', why: 'Seven typed measurements nobody knows. Returning players and growing kids need their own paths.', src: 'Research', V1img: 'v1-dung-finder.webp', v1cap: 'Measurement fit finder, desktop', v2: '/r/mia-7kq', v2cap: 'A parent gets a growth check, built on last season’s data when we have it.' },
+  { n: 4, t: 'Long setup → Needs a look', why: 'Setup felt long; coaches need “Needs a look”.', src: 'Usability testing', V1img: 'v1-org-setup.webp', v1cap: 'Desktop setup, one long form', v2: '/coach', v2cap: 'The roster leads with who needs a look' },
 ];
 function Pivots() {
   const [i, setI] = useState(0);
@@ -472,6 +472,57 @@ function Innovation() {
       <R d={0.3} y={40} className="phone-col">
         <LivePhone path="/coach" scale={0.92} label="Coach dashboard" />
       </R>
+    </div>
+  );
+}
+
+// ── player data: why it scales ──────────────────────────────────
+function PlayerData() {
+  const sources = [
+    [Icon.history, 'Last season’s BSN order'],
+    [Icon.camera, 'Photo of a roster'],
+    [Icon.sheet, 'Spreadsheet'],
+    [Icon.userPlus, 'Add by hand'],
+  ];
+  const record = [
+    ['Age', '10'],
+    ['Last size', 'Youth M'],
+    ['Height then', '4′4″'],
+    ['Last order', '15 months ago'],
+  ];
+  const checks = [
+    ['Returning adult', 'Same as last year?', 'One tap'],
+    ['Growing teen', 'Growth + fit check', '5 taps'],
+    ['Under 13', 'Parent growth check from last height', '4 taps'],
+    ['New player', 'Full fit check', '5 taps'],
+  ];
+  return (
+    <div className="pad col">
+      <Head lines={['Every season starts', 'from what we know.']} />
+      <div className="pd">
+        <div className="pd-col">
+          <R d={0.3} className="pd-k">Coach imports the roster</R>
+          {sources.map(([Ic, t], i) => (
+            <R key={t} d={0.4 + i * 0.08} className="pd-src"><span className="pd-ic"><Ic size={26} /></span>{t}</R>
+          ))}
+        </div>
+        <R d={0.8} x={-10} y={0} className="pd-arrow"><Icon.arrow size={40} /></R>
+        <div className="pd-col">
+          <R d={0.9} className="pd-k">Each player gets a record</R>
+          <R d={1.0} className="pd-card">
+            <div className="pd-who"><span className="pd-av">MT</span><div><b>Mia Torres</b><span>#3 · Eagles</span></div></div>
+            {record.map(([k, v]) => <div key={k} className="pd-row"><span>{k}</span><b>{v}</b></div>)}
+          </R>
+        </div>
+        <R d={1.2} x={-10} y={0} className="pd-arrow"><Icon.arrow size={40} /></R>
+        <div className="pd-col">
+          <R d={1.3} className="pd-k">So each link asks only what it needs</R>
+          {checks.map(([who, what, n], i) => (
+            <R key={who} d={1.4 + i * 0.08} className="pd-check"><span className="pd-who2">{who}</span><b>{what}</b><span className="d-tag">{n}</span></R>
+          ))}
+        </div>
+      </div>
+      <R d={1.9} className="banner red pd-banner"><Icon.plant size={28} />Every season adds data, so sizes get more accurate and players answer fewer questions.</R>
     </div>
   );
 }
@@ -657,6 +708,7 @@ export const SLIDES = [
   { id: 'decisions', theme: 'light', title: 'UX decisions', Body: Decisions },
   sec(5),
   { id: 'innovation', theme: 'light', title: 'Innovation', Body: Innovation },
+  { id: 'data', theme: 'light', title: 'Player data', Body: PlayerData },
   { id: 'film', theme: 'paper', title: 'Product film', Body: Film },
   { id: 'demo', theme: 'dark', title: 'Live demo', Body: Demo },
   { id: 'closing', theme: 'red', title: 'Closing', Body: Closing },
