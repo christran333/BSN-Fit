@@ -109,7 +109,7 @@ function Tools() {
           initial={still ? false : { scale: 0 }} animate={{ scale: 1 }} transition={{ delay: at(1.1) + 0.9, duration: 0.3, ease: EASE }} />
       </svg>
       <R d={1.6} className="banner tools-banner">
-        <Icon.person size={36} />
+        <Icon.person size={28} />
         <span><b>One coach is the only link between all six tools,</b> for 30 to 70 items per order.</span>
       </R>
       <R d={2.0} className="foot-note">Every handoff is another chance for error.</R>
