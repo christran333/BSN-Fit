@@ -588,17 +588,59 @@ function Closing() {
   );
 }
 
+// ── section dividers (one per graded part of the talk) ─────────
+const SECTIONS = [
+  { t: 'The people', s: 'One athlete, one coach, one deadline.' },
+  { t: 'What we learned', s: 'Six interviews and two journeys.' },
+  { t: 'The problem', s: 'Our point of view.' },
+  { t: 'How we got here', s: 'Many rounds, four pivots.' },
+  { t: 'What’s new', s: 'Built for the whole team, not one shopper.' },
+];
+function section(n) {
+  const { t, s: sub } = SECTIONS[n - 1];
+  return function Section() {
+    const still = useStatic();
+    return (
+      <div className="pad sec">
+        <div className="sec-num" aria-hidden="true">
+          <motion.span initial={still ? false : { y: '100%' }} animate={{ y: '0%' }} transition={{ duration: 1, ease: EASE }}>{String(n).padStart(2, '0')}</motion.span>
+        </div>
+        <div className="sec-body">
+          <Head as="h2" className="d-h1 sec-t" lines={[t]} d={0.15} />
+          <R d={0.4} className="sec-sub">{sub}</R>
+        </div>
+        <ol className="sec-bar" aria-label="Sections">
+          {SECTIONS.map((x, i) => (
+            <li key={x.t} className={i + 1 === n ? 'on' : i + 1 < n ? 'done' : ''}>
+              <span className="sec-track">
+                <motion.i initial={still || i + 1 !== n ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: 0.5, ease: EASE }} />
+              </span>
+              <b>{String(i + 1).padStart(2, '0')}</b>{x.t}
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  };
+}
+const sec = (n) => ({ id: `section-${n}`, theme: 'dark', title: SECTIONS[n - 1].t, Body: section(n), section: true });
+
 export const SLIDES = [
   { id: 'title', theme: 'dark', title: 'Title', Body: Title },
+  sec(1),
   { id: 'jordan', theme: 'light', title: 'Meet Jordan', Body: Jordan },
   { id: 'tools', theme: 'light', title: 'Six tools', Body: Tools },
+  sec(2),
   { id: 'research', theme: 'light', title: 'Research', Body: Research },
   { id: 'journeys', theme: 'light', title: 'User journeys', Body: Journeys },
+  sec(3),
   { id: 'pov', theme: 'dark', title: 'Point of view', Body: Pov },
+  sec(4),
   { id: 'iteration', theme: 'light', title: 'Iteration', Body: Iteration },
   { id: 'longflow', theme: 'light', title: 'V2, the long flow', Body: LongFlow },
   { id: 'pivots', theme: 'light', title: 'Four pivots', Body: Pivots },
   { id: 'decisions', theme: 'light', title: 'UX decisions', Body: Decisions },
+  sec(5),
   { id: 'innovation', theme: 'light', title: 'Innovation', Body: Innovation },
   { id: 'film', theme: 'paper', title: 'Product film', Body: Film },
   { id: 'demo', theme: 'dark', title: 'Live demo', Body: Demo },

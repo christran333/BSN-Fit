@@ -126,7 +126,7 @@ export default function Deck() {
             <button className="nav-btn" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide"><Icon.left size={20} /></button>
             <div className="dots">
               {SLIDES.map((s, i) => (
-                <button key={s.id} className={i === index ? 'on' : ''} onClick={() => go(i)} aria-label={`Go to slide ${i + 1}: ${s.title}`} title={`${i + 1} · ${s.title}`} />
+                <button key={s.id} className={`${i === index ? 'on' : ''}${s.section ? ' sec' : ''}`} onClick={() => go(i)} aria-label={`Go to slide ${i + 1}: ${s.title}`} title={`${i + 1} · ${s.title}`} />
               ))}
             </div>
             <span className="count">{String(index + 1).padStart(2, '0')} <em>/ {N}</em></span>
