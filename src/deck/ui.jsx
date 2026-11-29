@@ -82,6 +82,10 @@ export const Icon = {
   sound: P(Ph.SpeakerHigh),
   close: P(Ph.X),
   camera: P(Ph.Camera),
+  tshirt: P(Ph.TShirt),
+  tap: P(Ph.HandTap),
+  explain: P(Ph.ChatCenteredText),
+  confirm: P(Ph.CheckCircle),
   body: P(Ph.PersonArmsSpread, { weight: 'thin' }),
 };
 

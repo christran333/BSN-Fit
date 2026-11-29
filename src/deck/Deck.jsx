@@ -58,6 +58,8 @@ export default function Deck() {
   const [idle, setIdle] = useState(false);
 
   const go = useCallback((i) => goRoute(`/deck/${Math.min(Math.max(i, 0), N - 1) + 1}`), []);
+  // read the slide from the URL at the moment of the key press, so fast presses never use a stale number
+  const step = useCallback((delta) => go(indexFrom(window.location.hash.replace(/^#/, '')) + delta), [go]);
   const release = useCallback(() => {
     setDemo(false);
     if (document.activeElement?.tagName === 'IFRAME') document.activeElement.blur();
@@ -77,8 +79,8 @@ export default function Deck() {
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       const k = e.key;
-      if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey && tag !== 'VIDEO')) { e.preventDefault(); go(index + 1); }
-      else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(index - 1); }
+      if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey && tag !== 'VIDEO')) { e.preventDefault(); step(1); }
+      else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); step(-1); }
       else if (k === 'Home') go(0);
       else if (k === 'End') go(N - 1);
       else if (k === 'f' || k === 'F') toggleFullscreen();
@@ -107,25 +109,19 @@ export default function Deck() {
       <MotionConfig reducedMotion="user">
         <div className={`deck theme-${slide.theme}${idle ? ' idle' : ''}`}>
           <div className="canvas" style={{ width: canvas.w, height: canvas.h, '--ey': `${(canvas.h - 1080) / 2}px`, transform: `translate(-50%, -50%) scale(${canvas.s})` }}>
-            <AnimatePresence initial={false} custom={dir} mode="wait">
-              <motion.section
-                key={slide.id}
-                custom={dir}
-                className={`slide theme-${slide.theme}`}
-                aria-label={`${index + 1} of ${N}: ${slide.title}`}
-                variants={{
-                  enter: (d) => ({ opacity: 0, x: d * 24 }),
-                  center: { opacity: 1, x: 0, transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] } },
-                  exit: (d) => ({ opacity: 0, x: d * -24, transition: { duration: 0.14, ease: [0.4, 0, 1, 1] } }),
-                }}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                
-              >
-                <Body />
-              </motion.section>
-            </AnimatePresence>
+            {/* One slide mounted at a time: the old one goes immediately and the new one
+                fades in over the deck background (same colour), so nothing can get stuck
+                half-way, however fast you press the keys or which way you go. */}
+            <motion.section
+              key={slide.id}
+              className={`slide theme-${slide.theme}`}
+              aria-label={`${index + 1} of ${N}: ${slide.title}`}
+              initial={{ opacity: 0, x: dir * 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Body />
+            </motion.section>
           </div>
 
           {/* progress hairline, always on */}
@@ -134,14 +130,14 @@ export default function Deck() {
           <a className="chrome home" href="#/home" title="Home"><Mark size={22} />Fit Check</a>
 
           <nav className="chrome nav" aria-label="Slides">
-            <button className="nav-btn" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide"><Icon.left size={20} /></button>
+            <button className="nav-btn" onClick={() => step(-1)} disabled={index === 0} aria-label="Previous slide"><Icon.left size={20} /></button>
             <div className="dots">
               {SLIDES.map((s, i) => (
                 <button key={s.id} className={`${i === index ? 'on' : ''}${s.section ? ' sec' : ''}`} onClick={() => go(i)} aria-label={`Go to slide ${i + 1}: ${s.title}`} title={`${i + 1} · ${s.title}`} />
               ))}
             </div>
             <span className="count">{String(index + 1).padStart(2, '0')} <em>/ {N}</em></span>
-            <button className="nav-btn" onClick={() => go(index + 1)} disabled={index === N - 1} aria-label="Next slide"><Icon.right size={20} /></button>
+            <button className="nav-btn" onClick={() => step(1)} disabled={index === N - 1} aria-label="Next slide"><Icon.right size={20} /></button>
             <button className="nav-btn" onClick={toggleFullscreen} aria-label="Fullscreen (F)" title="Fullscreen (F)"><Icon.expand size={18} /></button>
           </nav>
 

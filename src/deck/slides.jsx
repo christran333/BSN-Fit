@@ -413,19 +413,19 @@ function Pivots() {
 // ── 09 · UX decisions ───────────────────────────────────────────
 function Decisions() {
   const items = [
-    ['01', 'Familiar reference', 'Start with a size and brand they know.', `/r/${DEMO_TOKEN}`],
-    ['02', 'Simple input', 'Short, labeled taps. Nothing to type.', '/r/mia-7kq'],
-    ['03', 'Explain the fit', 'Plain words, not a score. Between sizes, we size up.', '/r/sofia-k2r/done'],
-    ['04', 'Confirm', 'A text back, so nobody wonders if it went through.', '/sms/sofia-k2r'],
+    [Icon.tshirt, 'Familiar reference', 'Start with a size and brand they know.', `/r/${DEMO_TOKEN}`],
+    [Icon.tap, 'Simple input', 'Short, labeled taps. Nothing to type.', '/r/mia-7kq'],
+    [Icon.explain, 'Explain the fit', 'Plain words, not a score. Between sizes, we size up.', '/r/sofia-k2r/done'],
+    [Icon.confirm, 'Confirm', 'A text back, so nobody wonders if it went through.', '/sms/sofia-k2r'],
   ];
   return (
     <div className="pad col">
       <Head lines={['Confidence shouldn’t require expertise.']} />
       <div className="dec">
-        {items.map(([n, t, s, path], i) => (
-          <R key={n} d={0.3 + i * 0.12} className="dec-i">
+        {items.map(([Ic, t, s, path], i) => (
+          <R key={t} d={0.3 + i * 0.12} className="dec-i">
             <LivePhone path={path} scale={0.56} live={false} label={t} />
-            <div className="dec-t"><span>{n}</span><b>{t}</b></div>
+            <div className="dec-t"><span className="dec-ic"><Ic size={30} /></span><b>{t}</b></div>
             <div className="dec-s">{s}</div>
           </R>
         ))}
