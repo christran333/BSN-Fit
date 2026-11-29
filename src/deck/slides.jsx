@@ -24,8 +24,8 @@ function Title() {
       <div className="pad col title-col">
         <R className="brand-row" y={10}><Mark size={44} /><span>Fit Check</span><i />BSN Sports × ATCM 4341</R>
         <div className="grow" />
-        <Head as="h1" className="d-h1 xl" lines={['Team apparel ordering,', 'without the guesswork.']} d={0.15} />
-        <R d={0.6} className="d-lede on-dark title-lede">One wrong uniform size can follow an athlete for an entire season.</R>
+        <Head as="h1" className="d-h1 xl" lines={['Fit Check']} d={0.15} />
+        <R d={0.6} className="d-lede on-dark title-lede">Reducing size-related returns on team apparel orders</R>
         <div className="grow" />
         <R d={0.85} className="title-foot">
           <span>Seulgi Kim</span><span>Dung Nguyen</span><span>Christopher Tran</span>
@@ -46,7 +46,7 @@ function Jordan() {
   return (
     <div className="pad split">
       <div className="col">
-        <Head lines={['Jordan has one chance', 'to get the size right.']} />
+        <Head lines={['Meet Jordan']} />
         <R d={0.35} className="d-lede">Jordan Lee is 17 and plays for {TEAM.short} girls varsity. {COACH} just texted a link to order uniforms.</R>
         <ul className="pts">
           {pts.map(([Ic, t], i) => (
@@ -80,7 +80,7 @@ function Tools() {
   const cx = (i) => tileW / 2 + i * (tileW + gap);
   return (
     <div className="pad col s-center">
-      <Head lines={['Six tools. One person', 'connecting them all.']} />
+      <Head lines={['How coaches collect sizes today']} />
       <div className="tools">
         {TOOLS.map(([Ic, t, s], i) => (
           <R key={t} d={0.3 + i * 0.08} className="tool" style={{ width: tileW }}>
@@ -110,9 +110,9 @@ function Tools() {
       </svg>
       <R d={1.6} className="banner tools-banner">
         <Icon.person size={28} />
-        <span><b>One coach is the only link between all six tools,</b> for 30 to 70 items per order.</span>
+        <span>One coach coordinates all six tools, for 30 to 70 items per order</span>
       </R>
-      <R d={2.0} className="foot-note">Every handoff is another chance for error.</R>
+      <R d={2.0} className="foot-note">Each handoff adds a chance for error</R>
     </div>
   );
 }
@@ -131,7 +131,7 @@ function Research() {
   ];
   return (
     <div className="pad col">
-      <Head lines={['What an outsider would miss.']} />
+      <Head lines={['Research insights']} />
       <R d={0.3} className="who">
         {who.map(([Ic, t, s]) => (
           <div key={t} className="who-i"><span className="who-ic"><Ic size={36} /></span><div><b>{t}</b><span>{s}</span></div></div>
@@ -177,7 +177,7 @@ function Curve({ steps, values, low, d }) {
 function Journeys() {
   return (
     <div className="pad col">
-      <Head lines={['Two users. One broken system.']} />
+      <Head lines={['Player and organizer journeys']} />
       <div className="journeys">
         <R d={0.3} className="jr">
           <div className="jr-k">Player</div>
@@ -192,7 +192,7 @@ function Journeys() {
           <div className="jr-low"><b>Lowest point:</b> sizing guesswork with no tool to lean on.</div>
         </R>
       </div>
-      <R d={2.2} className="banner red">Player doubt creates organizer chasing. One problem, two sides.</R>
+      <R d={2.2} className="banner red">Player uncertainty leads to more follow-up for organizers</R>
     </div>
   );
 }
@@ -242,7 +242,7 @@ function Iteration() {
   const still = useStatic();
   return (
     <div className="pad col">
-      <Head lines={['Many rounds of work, not one.']} />
+      <Head lines={['Iteration timeline']} />
       <div className="tl">
         <motion.div className="tl-line" initial={still ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: at(0.3), ease: EASE }} />
         {STAGES.map(([t, s], i) => (
@@ -314,7 +314,7 @@ function LongFlow() {
   const stats = [['22', 'screens'], ['8', 'step order setup'], ['4', 'ways to check fit']];
   return (
     <div className="pad col">
-      <Head lines={['V2 did everything.', 'That was the problem.']} />
+      <Head lines={['V2: the full flow']} />
       <div className="lf">
         <R d={0.3} y={30} as="button" className="lf-map" onClick={() => setOpen(true)} aria-label="Open the full V2 flow">
           <img className={still ? '' : 'pan'} src={img('v2-flow.webp')} alt="V2: the full athlete and organizer flow, 22 screens" />
@@ -373,7 +373,7 @@ function Pivots() {
   const shown = still ? PIVOTS : [p];
   return (
     <div className="pad col">
-      <Head lines={['We didn’t get it right the first time.']} />
+      <Head lines={['Key pivots']} />
       <div className="pv-wrap">
         <div className="pv-tabs" role="tablist" aria-label="Pivots">
           {PIVOTS.map((q, k) => (
@@ -419,7 +419,7 @@ function Decisions() {
   ];
   return (
     <div className="pad col">
-      <Head lines={['Confidence shouldn’t require expertise.']} />
+      <Head lines={['UX decisions']} />
       <div className="dec">
         {items.map(([Ic, t, s, path], i) => (
           <R key={t} d={0.3 + i * 0.12} className="dec-i">
@@ -448,7 +448,7 @@ function Innovation() {
   return (
     <div className="pad split">
       <div className="col">
-        <Head lines={['From six tools', 'to one workflow.']} />
+        <Head lines={['How Fit Check compares']} />
         <div className="merge">
           <div className="merge-chips">
             {chips.map((c, i) => (
@@ -467,7 +467,7 @@ function Innovation() {
             <R key={a} d={1.9 + i * 0.12} className="cmp-r"><span>{a}</span><b>{b}</b></R>
           ))}
         </div>
-        <R d={2.4} className="d-lede sm">Retail fit tools serve solo shoppers. <b className="ink">Fit Check serves the whole team.</b></R>
+        <R d={2.4} className="d-lede sm">Retail fit tools serve individual shoppers. <b className="ink">Fit Check is built for team orders.</b></R>
       </div>
       <R d={0.3} y={40} className="phone-col">
         <LivePhone path="/coach" scale={0.92} label="Coach dashboard" />
@@ -498,7 +498,7 @@ function PlayerData() {
   ];
   return (
     <div className="pad col">
-      <Head lines={['Every season starts', 'from what we know.']} />
+      <Head lines={['Player data carries over']} />
       <div className="pd">
         <div className="pd-col">
           <R d={0.3} className="pd-k">Coach imports the roster</R>
@@ -522,7 +522,7 @@ function PlayerData() {
           ))}
         </div>
       </div>
-      <R d={1.9} className="banner red pd-banner"><Icon.plant size={28} />Every season adds data, so sizes get more accurate and players answer fewer questions.</R>
+      <R d={1.9} className="banner red pd-banner"><Icon.plant size={28} />Each season adds data, which improves accuracy and reduces the questions players answer</R>
     </div>
   );
 }
@@ -536,7 +536,7 @@ function Film() {
     <div className="pad col film">
       <div className="film-head">
         <div>
-          <Head lines={['The right size, the first time.']} />
+          <Head lines={['Product film']} />
         </div>
       </div>
       <R d={0.35} y={40} className="film-box">
@@ -590,7 +590,7 @@ function Demo() {
   return (
     <div className="pad split">
       <div className="col">
-        <Head lines={['Jordan and', `${COACH}.`]} />
+        <Head lines={['Live demo']} />
         <ol className="chap">
           {CHAPTERS.map((c, i) => {
             const off = c.needsSubmit && !submitted;
@@ -624,10 +624,10 @@ function Closing() {
     [Icon.badge, 'Teams', 'Fewer preventable mistakes'],
   ];
   return (
-    <div className="pad col">
-      <Head as="h1" className="d-h1 xl" lines={['Better fit.', 'Less chasing.']} />
-      <R d={0.45} className="d-lede on-red">From sizing guesswork to a connected team ordering experience.</R>
-      <div className="grow" />
+    <div className="pad col summary">
+      <Head as="h1" className="d-h2" lines={['Summary']} />
+      <R d={0.45} className="d-lede on-red">Fit Check replaces sizing guesswork with one connected team ordering flow</R>
+      
       <div className="out">
         {out.map(([Ic, t, s], i) => (
           <R key={t} d={0.7 + i * 0.12} className="out-i"><Ic size={40} /><b>{t}</b><span>{s}</span></R>
@@ -642,7 +642,7 @@ function Thanks() {
   const ctl = useDeckCtl();
   return (
     <div className="pad col s-center thanks">
-      <Head as="h1" className="d-h1 xl" lines={['Thank you.']} />
+      <Head as="h1" className="d-h1 xl" lines={['Thank you']} />
       <R d={0.3} className="thanks-q">Questions?</R>
       <R d={0.6} className="thanks-team">Seulgi Kim · Dung Nguyen · Christopher Tran</R>
       <R d={0.9} className="thanks-more">
@@ -656,11 +656,11 @@ function Thanks() {
 
 // ── section dividers (one per graded part of the talk) ─────────
 const SECTIONS = [
-  { t: 'The people', s: 'One athlete, one coach, one deadline.' },
-  { t: 'What we learned', s: 'Six interviews and two journeys.' },
-  { t: 'The problem', s: 'Our point of view.' },
-  { t: 'How we got here', s: 'Many rounds, four pivots.' },
-  { t: 'What’s new', s: 'Built for the whole team, not one shopper.' },
+  { t: 'Users', s: 'Who we designed for' },
+  { t: 'Research', s: 'Interviews and journey maps' },
+  { t: 'Problem', s: 'Point of view' },
+  { t: 'Iteration', s: 'Versions, testing and pivots' },
+  { t: 'Solution', s: 'What Fit Check does differently' },
 ];
 function section(n) {
   const { t, s: sub } = SECTIONS[n - 1];

@@ -16,11 +16,10 @@ export default function Landing() {
 
       <section className="ld-hero">
         <h1 className="ld-h">
-          <motion.span className="line" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease: EASE }}>The right size,</motion.span>
-          <motion.span className="line" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.16, ease: EASE }}>the first time.</motion.span>
+          <motion.span className="line" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease: EASE }}>Fit Check</motion.span>
         </h1>
         <motion.p className="ld-sub" {...rise(0.4)}>
-          A phone web app that helps athletes pick a uniform size they can trust, and gives coaches one roster to check every order.
+          A phone web app that helps athletes choose uniform sizes and gives coaches one roster to review team orders. ATCM 4341 with BSN Sports.
         </motion.p>
       </section>
 
