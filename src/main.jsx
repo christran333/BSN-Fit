@@ -13,27 +13,6 @@ const Landing = lazy(() => import('./deck/Landing.jsx'));
 const Deck = lazy(() => import('./deck/Deck.jsx'));
 const Print = lazy(() => import('./deck/Print.jsx'));
 
-// Agentation: click-to-annotate toolbar for design feedback to an AI agent.
-// On by default everywhere while we polish. ?annotate=off hides it in that
-// browser (remembered); ?annotate turns it back on. Hide it before presenting.
-const Agentation = lazy(() => import('agentation').then((m) => ({ default: m.Agentation })));
-
-function annotateEnabled() {
-  if (EMBED) return false;
-  if (import.meta.env.DEV || import.meta.env.VITE_ANNOTATE === '1') return true;
-  try {
-    const param = new URLSearchParams(window.location.search).get('annotate');
-    if (param !== null) {
-      const on = param !== 'off' && param !== '0';
-      localStorage.setItem('bsn-annotate', on ? '1' : '0');
-      return on;
-    }
-    return localStorage.getItem('bsn-annotate') !== '0'; // on by default while we polish
-  } catch {
-    return false;
-  }
-}
-
 if (EMBED) {
   document.documentElement.classList.add('embed');
   // Esc inside a phone hands control back to the presentation
@@ -56,10 +35,5 @@ createRoot(document.getElementById('root')).render(
     <Suspense fallback={null}>
       <Root />
     </Suspense>
-    {annotateEnabled() && (
-      <Suspense fallback={null}>
-        <Agentation />
-      </Suspense>
-    )}
   </>
 );

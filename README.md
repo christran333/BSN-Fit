@@ -27,9 +27,6 @@ The root URL is a landing page with two ways in:
 - The deck follows the rubric: five chapter slides (red dots in the nav) open The people, What we learned, The problem, How we got here and What’s new.
 - Slide copy lives in `src/deck/slides.jsx`; reorder the `SLIDES` array at the bottom to reorder the deck. V1 images are in `public/deck/`.
 
-### Design feedback while you polish
-
-Open any page with `?annotate` (for example `https://<your-site>/?annotate#/deck/4`) to turn on the Agentation toolbar in that browser. It stays on in that browser until you open `?annotate=off`, so **turn it off before you present**.
 
 ## Try the product
 
@@ -75,7 +72,6 @@ npm install
 npm run dev      # then open the printed URL; --host also lets you open it on your phone over Wi-Fi
 ```
 
-**Design feedback (Agentation):** a click-to-annotate toolbar sits bottom-right in `npm run dev`. On the deployed site it's hidden; open any page with `?annotate` to turn it on in that browser (`?annotate=off` hides it again). Click elements, write a note, copy the output and paste it to your AI agent.
 
 ## How the sizing works (`src/sizing.js`)
 
