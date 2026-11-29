@@ -26,7 +26,6 @@ export default function Landing() {
 
       <section className="ld-cards">
         <motion.a href="#/deck/1" className="ld-card dark" {...rise(0.55)} whileHover={{ y: -6 }}>
-          <span className="ld-k">Present</span>
           <b>The presentation</b>
           <span className="ld-d">{SLIDES.length} slides with the film and live demos. Arrow keys to move, F for full screen.</span>
           <span className="ld-go">Start<Icon.arrow size={26} /></span>
@@ -35,7 +34,6 @@ export default function Landing() {
           </span>
         </motion.a>
         <motion.a href="#/coach" className="ld-card" {...rise(0.65)} whileHover={{ y: -6 }}>
-          <span className="ld-k">Explore</span>
           <b>The product</b>
           <span className="ld-d">The working prototype: coach roster, athlete fit check, text messages and every scenario.</span>
           <span className="ld-go">Open the prototype<Icon.arrow size={26} /></span>

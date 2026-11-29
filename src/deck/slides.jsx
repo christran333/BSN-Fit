@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { R, Head, Eyebrow, Icon, Mark, EASE } from './ui.jsx';
+import { R, Head, Icon, Mark, EASE } from './ui.jsx';
 import LivePhone from './LivePhone.jsx';
 import { useDeckCtl, useStatic } from './context.js';
 import { TEAM, DEMO_TOKEN, store } from '../store.js';
@@ -45,7 +45,6 @@ function Jordan() {
   return (
     <div className="pad split">
       <div className="col">
-        <Eyebrow>Meet Jordan</Eyebrow>
         <Head lines={['Jordan has one chance', 'to get the size right.']} />
         <R d={0.35} className="d-lede">Jordan Lee is 17 and plays for {TEAM.short} girls varsity. {COACH} just texted a link to order uniforms.</R>
         <ul className="pts">
@@ -81,7 +80,6 @@ function Tools() {
   const cx = (i) => tileW / 2 + i * (tileW + gap);
   return (
     <div className="pad col">
-      <Eyebrow>Behind the scenes</Eyebrow>
       <Head lines={['Six tools. One person', 'connecting them all.']} />
       <div className="tools">
         {TOOLS.map(([Ic, t, s], i) => (
@@ -128,7 +126,6 @@ function Research() {
   ];
   return (
     <div className="pad col">
-      <Eyebrow>Research</Eyebrow>
       <Head lines={['What an outsider would miss.']} />
       <R d={0.3} className="who">
         {who.map(([Ic, t, s]) => (
@@ -175,7 +172,6 @@ function Curve({ steps, values, low, d }) {
 function Journeys() {
   return (
     <div className="pad col">
-      <Eyebrow>User journeys</Eyebrow>
       <Head lines={['Two users. One broken system.']} />
       <div className="journeys">
         <R d={0.3} className="jr">
@@ -205,7 +201,6 @@ function Pov() {
   ];
   return (
     <div className="pad col">
-      <Eyebrow>Our point of view</Eyebrow>
       <div className="pov">
         {cols.map(([k, a, b], i) => (
           <R key={k} d={0.15 + i * 0.12} className="pov-c"><span className="pov-k">{k}</span><b>{a}</b><span>{b}</span></R>
@@ -242,7 +237,6 @@ function Iteration() {
   const still = useStatic();
   return (
     <div className="pad col">
-      <Eyebrow>Iteration & testing</Eyebrow>
       <Head lines={['Many rounds of work, not one.']} />
       <div className="tl">
         <motion.div className="tl-line" initial={still ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.2, delay: 0.3, ease: EASE }} />
@@ -315,7 +309,6 @@ function LongFlow() {
   const stats = [['22', 'screens'], ['8', 'step order setup'], ['4', 'ways to check fit']];
   return (
     <div className="pad col">
-      <Eyebrow>V2 · the long flow</Eyebrow>
       <Head lines={['V2 did everything.', 'That was the problem.']} />
       <div className="lf">
         <R d={0.3} y={30} as="button" className="lf-map" onClick={() => setOpen(true)} aria-label="Open the full V2 flow">
@@ -375,7 +368,6 @@ function Pivots() {
   const shown = still ? PIVOTS : [p];
   return (
     <div className="pad col">
-      <Eyebrow>Four major pivots</Eyebrow>
       <Head lines={['We didn’t get it right the first time.']} />
       <div className="pv-wrap">
         <div className="pv-tabs" role="tablist" aria-label="Pivots">
@@ -422,7 +414,6 @@ function Decisions() {
   ];
   return (
     <div className="pad col">
-      <Eyebrow>UX decisions</Eyebrow>
       <Head lines={['Confidence shouldn’t require expertise.']} />
       <div className="dec">
         {items.map(([n, t, s, path], i) => (
@@ -452,7 +443,6 @@ function Innovation() {
   return (
     <div className="pad split">
       <div className="col">
-        <Eyebrow>Innovation</Eyebrow>
         <Head lines={['From six tools', 'to one workflow.']} />
         <div className="merge">
           <div className="merge-chips">
@@ -491,7 +481,6 @@ function Film() {
     <div className="pad col film">
       <div className="film-head">
         <div>
-          <Eyebrow>Product film · 26 seconds</Eyebrow>
           <Head lines={['The right size, the first time.']} />
         </div>
       </div>
@@ -546,7 +535,6 @@ function Demo() {
   return (
     <div className="pad split">
       <div className="col">
-        <Eyebrow>Live demo</Eyebrow>
         <Head lines={['Jordan and', `${COACH}.`]} />
         <ol className="chap">
           {CHAPTERS.map((c, i) => {
@@ -583,7 +571,6 @@ function Closing() {
   ];
   return (
     <div className="pad col">
-      <Eyebrow>Closing</Eyebrow>
       <Head as="h1" className="d-h1 xl" lines={['Better fit.', 'Less chasing.']} />
       <R d={0.45} className="d-lede on-red">From sizing guesswork to a connected team ordering experience.</R>
       <div className="grow" />
