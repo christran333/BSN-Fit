@@ -308,7 +308,36 @@ function Lightbox({ gallery, onClose }) {
   );
 }
 
-// ── 08 · four pivots ────────────────────────────────────────────
+// ── 08 · V2, the long flow ──────────────────────────────────
+function LongFlow() {
+  const [open, setOpen] = useState(false);
+  const still = useStatic();
+  const stats = [['22', 'screens'], ['8', 'step order setup'], ['4', 'ways to check fit']];
+  return (
+    <div className="pad col">
+      <Eyebrow>V2 · the long flow</Eyebrow>
+      <Head lines={['V2 did everything.', 'That was the problem.']} />
+      <div className="lf">
+        <R d={0.3} y={30} as="button" className="lf-map" onClick={() => setOpen(true)} aria-label="Open the full V2 flow">
+          <img className={still ? '' : 'pan'} src={img('v2-flow.webp')} alt="V2: the full athlete and organizer flow, 22 screens" />
+          <span className="lf-zoom"><Icon.expand size={22} />See every screen</span>
+        </R>
+        <div className="lf-side">
+          {stats.map(([n, t], i) => (
+            <R key={t} d={0.6 + i * 0.15} x={20} y={0} className="lf-stat"><b>{n}</b><span>{t}</span></R>
+          ))}
+          <R d={1.2} className="lf-final">
+            <span className="d-tag red">Final</span>
+            <b>One screen, five taps</b> for athletes. <b>One roster</b> for coaches.
+          </R>
+        </div>
+      </div>
+      <Lightbox gallery={open && { title: 'V2 · the full flow', images: ['v2-flow.webp'] }} onClose={() => setOpen(false)} />
+    </div>
+  );
+}
+
+// ── 09 · four pivots ────────────────────────────────────────────
 function WireCamera() {
   return (
     <div className="wf wf-cam">
@@ -370,8 +399,8 @@ function Pivots() {
                 </div>
                 <div className="pv-arrow"><Icon.arrow size={56} /></div>
                 <div className="pv-side">
-                  <span className="vtag red">V2</span>
-                  <LivePhone path={q.v2} scale={0.7} live={false} label={`V2: ${q.t}`} />
+                  <span className="vtag red">Final</span>
+                  <LivePhone path={q.v2} scale={0.7} live={false} label={`Final: ${q.t}`} />
                   <span className="pv-cap">{q.v2cap}</span>
                 </div>
               </motion.div>
@@ -580,6 +609,7 @@ export const SLIDES = [
   { id: 'journeys', theme: 'light', title: 'User journeys', Body: Journeys },
   { id: 'pov', theme: 'dark', title: 'Point of view', Body: Pov },
   { id: 'iteration', theme: 'light', title: 'Iteration', Body: Iteration },
+  { id: 'longflow', theme: 'light', title: 'V2, the long flow', Body: LongFlow },
   { id: 'pivots', theme: 'light', title: 'Four pivots', Body: Pivots },
   { id: 'decisions', theme: 'light', title: 'UX decisions', Body: Decisions },
   { id: 'innovation', theme: 'light', title: 'Innovation', Body: Innovation },

@@ -13,7 +13,7 @@ The root URL is a landing page with two ways in:
 | Route | What it is |
 |---|---|
 | `#/home` | Landing page: pick the presentation or the product |
-| `#/deck/1` … `#/deck/13` | The class presentation (deep link to any slide) |
+| `#/deck/1` … `#/deck/14` | The class presentation (deep link to any slide) |
 | `#/print` | Every slide, static, for printing or Save as PDF (backup) |
 | `#/coach`, `#/r/…`, `#/sms/…` | The Fit Check prototype (below) |
 
@@ -21,7 +21,7 @@ The root URL is a landing page with two ways in:
 
 - **→ / Space / PageDown** next, **← / Shift+Space / PageUp** back, **Home / End**, **F** full screen. Clickers work (they send PageDown/PageUp).
 - Live phones are the real app running in an iframe. **Point at a phone** and it takes the keyboard and clicks (a pill says so); **Esc** or moving off it gives control back to the deck.
-- Slide 12 (live demo): the chapter list follows what you tap in the phone. **Reset demo** starts Jordan over. Opening the deck also starts from a clean demo.
+- Slide 13 (live demo): the chapter list follows what you tap in the phone. **Reset demo** starts Jordan over. Opening the deck also starts from a clean demo.
 - The film is `public/deck/fitcheck-film.mp4` (also playable on its own from the landing page).
 - Everything is local: fonts are bundled (`@fontsource-variable/inter`), no CDN, so it works with Wi-Fi off. Run `npm run build && npm run preview` and open the printed URL.
 - Slide copy lives in `src/deck/slides.jsx`; reorder the `SLIDES` array at the bottom to reorder the deck. V1 images are in `public/deck/`.

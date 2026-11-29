@@ -219,6 +219,22 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 .lb-imgs img { min-width: 0; max-height: 100%; max-width: 100%; flex: 0 1 auto; object-fit: contain; border-radius: 14px; background: #fff; }
 .icon-btn { width: 56px; height: 56px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.12); color: #fff; display: grid; place-items: center; }
 
+/* ── V2 long flow ───────────────────────────────────────── */
+.lf { display: grid; grid-template-columns: 1fr 380px; gap: 56px; margin-top: 48px; flex: 1; min-height: 0; }
+.lf-map { position: relative; border: 0; padding: 0; border-radius: 26px; overflow: hidden; background: #ececea; cursor: zoom-in; font: inherit; }
+.lf-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; transform-origin: 30% 30%; }
+.lf-map img.pan { animation: lfpan 26s ease-in-out infinite alternate; }
+@keyframes lfpan { 0% { transform: scale(1.35); object-position: 0% 0%; } 100% { transform: scale(1.05); object-position: 100% 100%; } }
+.lf-zoom { position: absolute; right: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; background: rgba(10, 10, 11, 0.85); color: #fff; font-size: 20px; font-weight: 600; }
+.lf-side { display: flex; flex-direction: column; gap: 8px; }
+.lf-stat { display: flex; align-items: baseline; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.lf-stat b { font-size: 96px; font-weight: 780; letter-spacing: -0.05em; line-height: 0.9; min-width: 120px; }
+.lf-stat span { font-size: 28px; color: var(--mute); }
+.lf-final { margin-top: auto; font-size: 30px; line-height: 1.4; color: var(--mute); }
+.lf-final b { color: var(--ink); font-weight: 700; }
+.lf-final .d-tag { display: inline-block; margin-bottom: 14px; }
+@media (prefers-reduced-motion: reduce) { .lf-map img.pan { animation: none; } }
+
 /* ── 08 pivots ──────────────────────────────────────────────── */
 .pv-wrap { display: grid; grid-template-columns: 520px 1fr; gap: 64px; margin-top: 52px; flex: 1; min-height: 0; }
 .pv-tabs { display: flex; flex-direction: column; gap: 10px; }
