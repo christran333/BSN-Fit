@@ -104,13 +104,11 @@ kbd { font: 500 0.85em/1 'Inter Variable', Inter, system-ui, sans-serif; padding
 
 /* ── 01 title ───────────────────────────────────────────────── */
 .s-title { position: absolute; inset: 0; }
-.size-marquee { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 0; opacity: 1; pointer-events: none; }
-.size-marquee .row { display: flex; white-space: nowrap; font-size: 400px; font-weight: 600; letter-spacing: -0.04em; line-height: 0.92; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.07); animation: marquee 80s linear infinite; }
-.size-marquee .row.rev { animation-direction: reverse; animation-duration: 95s; }
-.size-marquee .row span { flex: none; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-.s-title::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 25% 60%, rgba(10, 10, 11, 0.9), rgba(10, 10, 11, 0.35) 70%); pointer-events: none; }
+.s-title::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 10, 11, 0.96) 0%, rgba(10, 10, 11, 0.82) 38%, rgba(10, 10, 11, 0.25) 75%, rgba(10, 10, 11, 0.1) 100%); pointer-events: none; }
 .title-col { z-index: 1; }
+.title-img { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scaleX(-1); filter: brightness(0.8) contrast(1.05); animation: titleDrift 24s ease-out both; }
+@keyframes titleDrift { from { transform: scaleX(-1) scale(1.06); } to { transform: scaleX(-1) scale(1); } }
+.summary-img { position: absolute; inset: 0; background-size: cover; background-position: center; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: 0.24; }
 .brand-row { display: flex; align-items: center; gap: 16px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
 .brand-row i { width: 1px; height: 26px; background: rgba(255, 255, 255, 0.25); margin: 0 6px; }
 .brand-row { color: #fff; }
@@ -422,7 +420,7 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .size-marquee .row, .curve .pulse, .live-dot { animation: none; }
+  .title-img, .curve .pulse, .live-dot { animation: none; }
 }
 
 /* ── presentation timer (top right) ─────────────────────── */

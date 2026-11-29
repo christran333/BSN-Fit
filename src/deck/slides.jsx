@@ -17,10 +17,7 @@ const COACH = TEAM.coach; // "Coach Newman", same as the app and the film
 function Title() {
   return (
     <div className="s-title">
-      <div className="size-marquee" aria-hidden="true">
-        <div className="row"><span>XS S M L XL 2XL XS S M L XL 2XL&nbsp;</span><span>XS S M L XL 2XL XS S M L XL 2XL&nbsp;</span></div>
-        <div className="row rev"><span>YS YM YL S M L YS YM YL S M L&nbsp;</span><span>YS YM YL S M L YS YM YL S M L&nbsp;</span></div>
-      </div>
+      <div className="title-img" aria-hidden="true" style={{ backgroundImage: `url(${img('title-rack.webp')})` }} />
       <div className="pad col title-col">
         <R className="brand-row" y={10}><Mark size={44} /><span>Fit Check</span><i />BSN Sports × ATCM 4341</R>
         <div className="grow" />
@@ -624,6 +621,8 @@ function Closing() {
     [Icon.badge, 'Teams', 'Fewer preventable mistakes'],
   ];
   return (
+    <>
+    <div className="summary-img" aria-hidden="true" style={{ backgroundImage: `url(${img('summary-jerseys.webp')})` }} />
     <div className="pad col summary">
       <Head as="h1" className="d-h2" lines={['Better fit for players,', 'less chasing for coaches']} />
       <R d={0.45} className="d-lede on-red">From sizing guesswork to one connected team order</R>
@@ -634,6 +633,7 @@ function Closing() {
         ))}
       </div>
     </div>
+    </>
   );
 }
 
