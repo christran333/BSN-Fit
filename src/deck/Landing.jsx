@@ -19,7 +19,7 @@ export default function Landing() {
           <motion.span className="line" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease: EASE }}>Fit Check</motion.span>
         </h1>
         <motion.p className="ld-sub" {...rise(0.4)}>
-          A phone web app that helps athletes choose uniform sizes and gives coaches one roster to review team orders. ATCM 4341 with BSN Sports.
+          Getting team uniform sizes right the first time. A phone web app that helps athletes choose their size and gives coaches one roster for the team order.
         </motion.p>
       </section>
 
