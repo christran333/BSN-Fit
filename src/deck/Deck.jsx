@@ -146,6 +146,9 @@ export default function Deck() {
 
           <a className="chrome home" href="#/home" title="Home"><Mark size={22} />Fit Check</a>
 
+          {/* always-on slide counter, bottom right */}
+          <div className="slide-no" aria-hidden="true">{String(index + 1).padStart(2, '0')}<em> / {N}</em></div>
+
           <div className={`timer${timer.running ? ' running' : ''}${timer.sec >= LIMIT - 60 && timer.sec < LIMIT ? ' warn' : ''}${timer.sec >= LIMIT ? ' over' : ''}`} role="timer" aria-label={`Presentation time ${fmt(timer.sec)} of 7:00`}>
             <button onClick={timer.toggle} aria-pressed={timer.running} title={timer.running ? 'Pause timer (T)' : 'Start timer (T)'}>
               {timer.running ? <Icon.pause size={14} /> : <Icon.play size={14} />}{fmt(timer.sec)}<em>/ 7:00</em>

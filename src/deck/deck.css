@@ -655,3 +655,11 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 .pv { flex: none; height: 640px; }
 /* chapter progress bar: positioned against the slide, not the grid area, so it lines up with the title */
 .sec-bar { grid-column: auto; grid-row: auto; }
+
+/* always-visible slide number, bottom right */
+.slide-no { position: fixed; right: 24px; bottom: 20px; z-index: 22; font: 500 15px/1 'Inter Variable', Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: var(--ink); padding: 8px 12px; border-radius: 999px;
+  background: rgba(127, 127, 127, 0.12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.slide-no em { font-style: normal; opacity: 0.5; }
+.theme-dark .slide-no, .theme-red .slide-no { color: #fff; }
+@media print { .slide-no { display: none; } }
