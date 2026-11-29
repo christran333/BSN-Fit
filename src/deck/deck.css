@@ -88,11 +88,9 @@ kbd { font: 500 0.85em/1 'Inter Variable', Inter, system-ui, sans-serif; padding
 /* taller-than-16:9 screens: the background fills, the content block stays 1080 tall and centred */
 .col { display: flex; flex-direction: column; }
 .grow { flex: 1; }
-.split { display: grid; grid-template-columns: 1fr auto; gap: 96px; align-items: center; }
+.split { display: grid; grid-template-columns: minmax(0, 1080px) auto; justify-content: center; gap: 120px; align-items: center; }
 .split > .col { align-self: stretch; justify-content: center; }
 .phone-col { display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.phone-cap { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 500; color: var(--mute); }
-.theme-dark .phone-cap { color: var(--mute-d); }
 
 /* ── live phone ─────────────────────────────────────────────── */
 .lp { position: relative; flex: none; }

@@ -58,7 +58,6 @@ function Jordan() {
       </div>
       <R d={0.3} y={40} className="phone-col">
         <LivePhone path={`/sms/${DEMO_TOKEN}`} scale={0.92} label="Jordan’s text thread" />
-        <div className="phone-cap"><span className="live-dot" />Jordan’s phone, live</div>
       </R>
     </div>
   );
@@ -472,7 +471,6 @@ function Innovation() {
       </div>
       <R d={0.3} y={40} className="phone-col">
         <LivePhone path="/coach" scale={0.92} label="Coach dashboard" />
-        <div className="phone-cap"><span className="live-dot" />{COACH}’s roster, live</div>
       </R>
     </div>
   );
