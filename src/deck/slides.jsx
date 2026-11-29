@@ -567,7 +567,6 @@ function Demo() {
 
 // ── 13 · closing ────────────────────────────────────────────────
 function Closing() {
-  const ctl = useDeckCtl();
   const out = [
     [Icon.thumb, 'Players', 'More confidence'],
     [Icon.check, 'Organizers', 'Less manual work'],
@@ -583,14 +582,23 @@ function Closing() {
           <R key={t} d={0.7 + i * 0.12} className="out-i"><Ic size={40} /><b>{t}</b><span>{s}</span></R>
         ))}
       </div>
-      <R d={1.2} className="close-foot">
-        <span>Thank you. Questions?</span>
-        <em>Seulgi Kim · Dung Nguyen · Christopher Tran</em>
+    </div>
+  );
+}
+
+// ── thank you / questions (last slide) ─────────────────────────
+function Thanks() {
+  const ctl = useDeckCtl();
+  return (
+    <div className="pad col s-center thanks">
+      <Head as="h1" className="d-h1 xl" lines={['Thank you.']} />
+      <R d={0.3} className="thanks-q">Questions?</R>
+      <R d={0.6} className="thanks-team">Seulgi Kim · Dung Nguyen · Christopher Tran</R>
+      <R d={0.9} className="thanks-more">
+        <span>Want a deeper dive? See how it was built?</span>
+        <a className="pill-btn" href={`mailto:${CONTACT}?subject=${encodeURIComponent('Fit Check')}`}><Icon.mail size={22} />{CONTACT}</a>
       </R>
-      <R d={1.35} className="close-more">
-        <span>Want a deeper dive? See how it was built? Email <a href={`mailto:${CONTACT}?subject=${encodeURIComponent('Fit Check')}`}>{CONTACT}</a></span>
-        {ctl && <button className="pill-btn ghost" onClick={() => ctl.go(FILM_INDEX)}><Icon.play size={18} />Replay film</button>}
-      </R>
+      {ctl && <R d={1.1}><button className="pill-btn ghost" onClick={() => ctl.go(FILM_INDEX)}><Icon.play size={18} />Replay film</button></R>}
     </div>
   );
 }
@@ -652,5 +660,6 @@ export const SLIDES = [
   { id: 'film', theme: 'paper', title: 'Product film', Body: Film },
   { id: 'demo', theme: 'dark', title: 'Live demo', Body: Demo },
   { id: 'closing', theme: 'red', title: 'Closing', Body: Closing },
+  { id: 'thanks', theme: 'dark', title: 'Thank you', Body: Thanks },
 ];
 const FILM_INDEX = SLIDES.findIndex((s) => s.id === 'film');

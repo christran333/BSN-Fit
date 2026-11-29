@@ -75,6 +75,7 @@ export const Icon = {
   right: P(Ph.CaretRight),
   play: P(Ph.Play, { weight: 'fill' }),
   pause: P(Ph.Pause, { weight: 'fill' }),
+  mail: P(Ph.EnvelopeSimple),
   reset: P(Ph.ArrowCounterClockwise),
   expand: P(Ph.CornersOut),
   thumb: P(Ph.ThumbsUp),
