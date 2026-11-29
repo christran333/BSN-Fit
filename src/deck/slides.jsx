@@ -80,7 +80,7 @@ function Tools() {
   const gap = (W - tileW * 6) / 5;
   const cx = (i) => tileW / 2 + i * (tileW + gap);
   return (
-    <div className="pad col">
+    <div className="pad col s-center">
       <Head lines={['Six tools. One person', 'connecting them all.']} />
       <div className="tools">
         {TOOLS.map(([Ic, t, s], i) => (

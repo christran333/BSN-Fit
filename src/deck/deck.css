@@ -155,6 +155,8 @@ kbd { font: 500 0.85em/1 'Inter Variable', Inter, system-ui, sans-serif; padding
 .banner { display: flex; align-items: center; gap: 22px; margin-top: 26px; padding: 30px 40px; border-radius: 22px; background: var(--k); color: #fff; font-size: 32px; letter-spacing: -0.01em; }
 .banner b { font-weight: 600; }
 .banner.red { background: var(--red); font-weight: 500; margin-top: auto; }
+.s-center { align-items: center; justify-content: center; text-align: center; }
+.s-center .foot-note { margin-top: 26px; }
 .tools-banner { width: 1664px; align-self: center; justify-content: center; margin-top: 4px; box-sizing: border-box; }
 
 /* ── 04 research ────────────────────────────────────────────── */
