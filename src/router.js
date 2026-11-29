@@ -2,7 +2,8 @@
 // with no server config.
 import { useEffect, useState } from 'react';
 
-const current = () => window.location.hash.replace(/^#/, '') || '/coach';
+// no hash: the landing page (choose the presentation or the product)
+const current = () => window.location.hash.replace(/^#/, '') || '/home';
 
 export function useRoute() {
   const [path, setPath] = useState(current);

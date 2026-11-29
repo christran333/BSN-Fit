@@ -1,0 +1,148 @@
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { SLIDES } from './slides.jsx';
+import { DeckCtl } from './context.js';
+import { Icon, Mark } from './ui.jsx';
+import { useRoute, go as goRoute } from '../router.js';
+import { store, DEMO_TOKEN } from '../store.js';
+import './deck.css';
+
+const N = SLIDES.length;
+const indexFrom = (path) => {
+  const n = parseInt(path.split('/')[2], 10);
+  return Number.isFinite(n) ? Math.min(Math.max(n, 1), N) - 1 : 0;
+};
+
+/** 1920×1080 canvas, scaled to fit the window (letterboxed) */
+function useCanvasScale() {
+  const calc = () => Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  const [s, setS] = useState(calc);
+  useLayoutEffect(() => {
+    const on = () => setS(calc());
+    window.addEventListener('resize', on);
+    return () => window.removeEventListener('resize', on);
+  }, []);
+  return s;
+}
+
+const toggleFullscreen = () => {
+  if (document.fullscreenElement) document.exitFullscreen?.();
+  else document.documentElement.requestFullscreen?.().catch(() => {});
+};
+
+// start every presentation from a clean demo (Jordan, first text)
+let seeded = false;
+
+export default function Deck() {
+  const path = useRoute();
+  const index = indexFrom(path);
+  const prev = useRef(index);
+  const dir = index >= prev.current ? 1 : -1;
+  useEffect(() => { prev.current = index; }, [index]);
+
+  if (!seeded) { seeded = true; store.scenario(DEMO_TOKEN, 'first', false); }
+
+  const scale = useCanvasScale();
+  const [demo, setDemo] = useState(false); // a live phone has the keyboard
+  const [idle, setIdle] = useState(false);
+
+  const go = useCallback((i) => goRoute(`/deck/${Math.min(Math.max(i, 0), N - 1) + 1}`), []);
+  const release = useCallback(() => {
+    setDemo(false);
+    if (document.activeElement?.tagName === 'IFRAME') document.activeElement.blur();
+    window.focus();
+  }, []);
+  const ctl = useMemo(() => ({ go, setDemo, release }), [go, release]);
+
+  // normalise #/deck → #/deck/1
+  useEffect(() => { if (!/^\/deck\/\d+$/.test(path)) go(index); }, [path]);
+
+  // leaving a slide always returns the keyboard to the deck
+  useEffect(() => { release(); }, [index]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const k = e.key;
+      if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey && tag !== 'VIDEO')) { e.preventDefault(); go(index + 1); }
+      else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(index - 1); }
+      else if (k === 'Home') go(0);
+      else if (k === 'End') go(N - 1);
+      else if (k === 'f' || k === 'F') toggleFullscreen();
+      else if (k === 'Escape') release();
+    };
+    const onMsg = (e) => { if (e.origin === window.location.origin && e.data?.fitcheck === 'esc') release(); };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('message', onMsg);
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('message', onMsg); };
+  }, [index, go, release]);
+
+  // hide the controls when the mouse rests
+  useEffect(() => {
+    let t;
+    const wake = () => { setIdle(false); clearTimeout(t); t = setTimeout(() => setIdle(true), 2200); };
+    wake();
+    window.addEventListener('mousemove', wake);
+    return () => { clearTimeout(t); window.removeEventListener('mousemove', wake); };
+  }, []);
+
+  const slide = SLIDES[index];
+  const { Body } = slide;
+
+  return (
+    <DeckCtl.Provider value={ctl}>
+      <MotionConfig reducedMotion="user">
+        <div className={`deck theme-${slide.theme}${idle ? ' idle' : ''}`}>
+          <div className="canvas" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+            <AnimatePresence initial={false} custom={dir}>
+              <motion.section
+                key={slide.id}
+                custom={dir}
+                className={`slide theme-${slide.theme}`}
+                aria-label={`${index + 1} of ${N}: ${slide.title}`}
+                variants={{
+                  enter: (d) => ({ opacity: 0, x: d * 80 }),
+                  center: { opacity: 1, x: 0 },
+                  exit: (d) => ({ opacity: 0, x: d * -80 }),
+                }}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
+              >
+                <Body />
+              </motion.section>
+            </AnimatePresence>
+          </div>
+
+          {/* progress hairline, always on */}
+          <div className="d-progress" aria-hidden="true"><motion.i animate={{ scaleX: (index + 1) / N }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} /></div>
+
+          <a className="chrome home" href="#/home" title="Home"><Mark size={22} />Fit Check</a>
+
+          <nav className="chrome nav" aria-label="Slides">
+            <button className="nav-btn" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide"><Icon.left size={20} /></button>
+            <div className="dots">
+              {SLIDES.map((s, i) => (
+                <button key={s.id} className={i === index ? 'on' : ''} onClick={() => go(i)} aria-label={`Go to slide ${i + 1}: ${s.title}`} title={`${i + 1} · ${s.title}`} />
+              ))}
+            </div>
+            <span className="count">{String(index + 1).padStart(2, '0')} <em>/ {N}</em></span>
+            <button className="nav-btn" onClick={() => go(index + 1)} disabled={index === N - 1} aria-label="Next slide"><Icon.right size={20} /></button>
+            <button className="nav-btn" onClick={toggleFullscreen} aria-label="Fullscreen (F)" title="Fullscreen (F)"><Icon.expand size={18} /></button>
+          </nav>
+
+          <AnimatePresence>
+            {demo && (
+              <motion.div className="demo-pill" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+                <span className="live-dot" />Demo has the keyboard · <kbd>Esc</kbd> to return
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </MotionConfig>
+    </DeckCtl.Provider>
+  );
+}

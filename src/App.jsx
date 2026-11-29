@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import Sheet from './components/Sheet.jsx';
 import { useRoute } from './router.js';
 import { useStore, store, SCENARIOS, PEOPLE, DEMO_TOKEN, canHaveHeight } from './store.js';
-import PhoneFrame from './components/PhoneFrame.jsx';
+import PhoneFrame, { PhoneScreen } from './components/PhoneFrame.jsx';
 import CoachDashboard from './screens/CoachDashboard.jsx';
 import AddPlayer from './screens/AddPlayer.jsx';
 import PlayerPage from './screens/PlayerPage.jsx';
@@ -139,14 +139,26 @@ function PhoneDemo({ data, path }) {
   );
 }
 
+// ?embed: just the phone screen, filling the window. The presentation
+// shows these inside its own phone frames (see src/deck/LivePhone.jsx).
+export const EMBED = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('embed');
+
 export default function App() {
   const path = useRoute();
   const data = useStore();
   const [panelRef, panelZoom] = useFitHeight([data.demo?.token, data.demo?.heightOnFile, data.demo?.scenario, path]);
+  if (EMBED) {
+    return (
+      <div className="embed-root">
+        <PhoneScreen path={path} overlay={<Notice data={data} />}>{screenFor(path, data)}</PhoneScreen>
+      </div>
+    );
+  }
   return (
     <div className="stage">
       <aside className="demo-panel" ref={panelRef} style={{ zoom: panelZoom }}>
         <div>
+          <a href="#/home" className="demo-home">‹ Home</a>
           <h1 className="disp demo-title">Fit Check</h1>
         </div>
 

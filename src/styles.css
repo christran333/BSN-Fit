@@ -18,7 +18,7 @@
   --amber-ink: #92400e;
   --radius: 20px;
   --btn-h: 64px;
-  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-family: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
@@ -31,7 +31,7 @@ a { color: inherit; }
 :focus-visible { outline: 2.5px solid var(--red); outline-offset: 2px; }
 
 .disp {
-  font-family: Inter, system-ui, sans-serif;
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.025em;
   font-feature-settings: 'tnum' 1, 'cv11' 1;
@@ -623,3 +623,15 @@ body { background: #e8e8e8; }
 .demo-sheet .demo-people button[aria-selected='true'] { background: var(--ink); }
 .demo-sheet .demo-foot a.on { background: var(--ink); }
 .demo-sheet .demo-journey { flex-wrap: wrap; }
+
+/* ── product: link back to the landing page ─────────────── */
+.demo-home { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 6px; }
+.demo-home:hover { color: var(--ink); }
+
+/* ── ?embed: the phone screen alone, inside the presentation's frames ── */
+html.embed, html.embed body, html.embed #root { height: 100%; overflow: hidden; background: #fff; }
+html.embed .embed-root { height: 100vh; display: flex; }
+html.embed .phone-screen { border-radius: 0; height: 100%; }
+html.embed .phone-island, html.embed .phone-home { display: block; }
+html.embed .phone-status, html.embed .phone-url { display: flex; }
+html.embed .demo-bar { display: none !important; }

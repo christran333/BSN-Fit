@@ -6,7 +6,31 @@ ATCM 4341 Experience Design, Fall 2026, with BSN Sports. Team: Chris Tran, Seulg
 - **Coaches** get a short dashboard on their phone: who has filled out their fit check, who needs a reminder, and whose answers don't match the size they picked.
 - **Athletes** (or parents) get one personal link: one screen, five tap questions, submit. The questions depend on what we already know about them.
 
-## Try it
+## The site
+
+The root URL is a landing page with two ways in:
+
+| Route | What it is |
+|---|---|
+| `#/home` | Landing page: pick the presentation or the product |
+| `#/deck/1` … `#/deck/13` | The class presentation (deep link to any slide) |
+| `#/print` | Every slide, static, for printing or Save as PDF (backup) |
+| `#/coach`, `#/r/…`, `#/sms/…` | The Fit Check prototype (below) |
+
+### Presenting
+
+- **→ / Space / PageDown** next, **← / Shift+Space / PageUp** back, **Home / End**, **F** full screen. Clickers work (they send PageDown/PageUp).
+- Live phones are the real app running in an iframe. **Point at a phone** and it takes the keyboard and clicks (a pill says so); **Esc** or moving off it gives control back to the deck.
+- Slide 12 (live demo): the chapter list follows what you tap in the phone. **Reset demo** starts Jordan over. Opening the deck also starts from a clean demo.
+- The film is `public/deck/fitcheck-film.mp4` (also playable on its own from the landing page).
+- Everything is local: fonts are bundled (`@fontsource-variable/inter`), no CDN, so it works with Wi-Fi off. Run `npm run build && npm run preview` and open the printed URL.
+- Slide copy lives in `src/deck/slides.jsx`; reorder the `SLIDES` array at the bottom to reorder the deck. V1 images are in `public/deck/`.
+
+### Design feedback while you polish
+
+Open any page with `?annotate` (for example `https://<your-site>/?annotate#/deck/4`) to turn on the Agentation toolbar in that browser. It stays on in that browser until you open `?annotate=off`, so **turn it off before you present**.
+
+## Try the product
 
 Open the deployed site on a phone or laptop. On a laptop it shows inside a phone frame, with demo shortcuts on the left:
 
