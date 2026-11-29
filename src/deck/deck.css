@@ -653,3 +653,5 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 .pad.col > .pd-banner { margin-top: 52px; }
 .lf { flex: none; height: 600px; }
 .pv { flex: none; height: 640px; }
+/* chapter progress bar: positioned against the slide, not the grid area, so it lines up with the title */
+.sec-bar { grid-column: auto; grid-row: auto; }
