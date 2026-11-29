@@ -232,7 +232,7 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 .lf-stat span { font-size: 28px; color: var(--mute); }
 .lf-final { margin-top: auto; font-size: 30px; line-height: 1.4; color: var(--mute); }
 .lf-final b { color: var(--ink); font-weight: 700; }
-.lf-final .d-tag { display: inline-block; margin-bottom: 14px; }
+.lf-final .d-tag { display: table; margin-bottom: 16px; }
 @media (prefers-reduced-motion: reduce) { .lf-map img.pan { animation: none; } }
 
 /* ── 08 pivots ──────────────────────────────────────────────── */
