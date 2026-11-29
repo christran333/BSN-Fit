@@ -4,7 +4,7 @@ import { Icon, Mark, EASE } from './ui.jsx';
 import { SLIDES } from './slides.jsx';
 import './deck.css';
 
-const rise = (d) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease: EASE } });
+const rise = (d) => ({ initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: Math.min(d, 0.5), ease: EASE } });
 
 export default function Landing() {
   return (
@@ -16,8 +16,8 @@ export default function Landing() {
 
       <section className="ld-hero">
         <h1 className="ld-h">
-          <span className="line-mask"><motion.span className="line" initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.1, ease: EASE }}>The right size,</motion.span></span>
-          <span className="line-mask"><motion.span className="line" initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.18, ease: EASE }}>the first time.</motion.span></span>
+          <motion.span className="line" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease: EASE }}>The right size,</motion.span>
+          <motion.span className="line" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.16, ease: EASE }}>the first time.</motion.span>
         </h1>
         <motion.p className="ld-sub" {...rise(0.4)}>
           A phone web app that helps athletes pick a uniform size they can trust, and gives coaches one roster to check every order.

@@ -107,21 +107,21 @@ export default function Deck() {
       <MotionConfig reducedMotion="user">
         <div className={`deck theme-${slide.theme}${idle ? ' idle' : ''}`}>
           <div className="canvas" style={{ width: canvas.w, height: canvas.h, '--ey': `${(canvas.h - 1080) / 2}px`, transform: `translate(-50%, -50%) scale(${canvas.s})` }}>
-            <AnimatePresence initial={false} custom={dir}>
+            <AnimatePresence initial={false} custom={dir} mode="wait">
               <motion.section
                 key={slide.id}
                 custom={dir}
                 className={`slide theme-${slide.theme}`}
                 aria-label={`${index + 1} of ${N}: ${slide.title}`}
                 variants={{
-                  enter: (d) => ({ opacity: 0, x: d * 80 }),
-                  center: { opacity: 1, x: 0 },
-                  exit: (d) => ({ opacity: 0, x: d * -80 }),
+                  enter: (d) => ({ opacity: 0, x: d * 24 }),
+                  center: { opacity: 1, x: 0, transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] } },
+                  exit: (d) => ({ opacity: 0, x: d * -24, transition: { duration: 0.14, ease: [0.4, 0, 1, 1] } }),
                 }}
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
+                
               >
                 <Body />
               </motion.section>

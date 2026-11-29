@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { R, Head, Icon, Mark, EASE } from './ui.jsx';
+import { R, Head, Icon, Mark, EASE, at, DUR } from './ui.jsx';
 import LivePhone from './LivePhone.jsx';
 import { useDeckCtl, useStatic } from './context.js';
 import { TEAM, DEMO_TOKEN, store } from '../store.js';
@@ -91,20 +91,25 @@ function Tools() {
           </R>
         ))}
       </div>
-      <svg className="tool-lines" viewBox={`0 0 ${W} 120`} width={W} height={120} aria-hidden="true">
+      {/* bracket: each tool drops to one rail, the rail flows to the centre, one stem down to the coach */}
+      <svg className="tool-lines" viewBox={`0 0 ${W} 112`} width={W} height={112} aria-hidden="true">
         {TOOLS.map((_, i) => (
-          <motion.path
-            key={i}
-            d={`M ${cx(i)} 0 C ${cx(i)} 70, ${W / 2} 40, ${W / 2} 112`}
-            initial={still ? false : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 0.9, delay: 1.0 + i * 0.05, ease: EASE }}
-          />
+          <motion.path key={i} d={`M ${cx(i)} 6 V 46`}
+            initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }}
+            transition={{ duration: 0.3, delay: at(1.1), ease: EASE }} />
         ))}
-        <motion.circle cx={W / 2} cy={112} r={7} className="node"
-          initial={still ? false : { scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.7, type: 'spring', stiffness: 400, damping: 18 }} />
+        {[[cx(0), W / 2], [cx(5), W / 2]].map(([from, to]) => (
+          <motion.path key={from} d={`M ${from} 46 H ${to}`}
+            initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }}
+            transition={{ duration: 0.45, delay: at(1.1) + 0.28, ease: EASE }} />
+        ))}
+        <motion.path d={`M ${W / 2} 46 V 98`}
+          initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }}
+          transition={{ duration: 0.25, delay: at(1.1) + 0.7, ease: EASE }} />
+        <motion.circle cx={W / 2} cy={100} r={7} className="node"
+          initial={still ? false : { scale: 0 }} animate={{ scale: 1 }} transition={{ delay: at(1.1) + 0.9, duration: 0.3, ease: EASE }} />
       </svg>
-      <R d={1.8} className="banner">
+      <R d={1.6} className="banner tools-banner">
         <Icon.person size={36} />
         <span><b>One coach is the only link between all six tools,</b> for 30 to 70 items per order.</span>
       </R>
@@ -159,9 +164,9 @@ function Curve({ steps, values, low, d }) {
   return (
     <svg viewBox={`0 0 ${w} ${h + 50}`} className="curve" aria-hidden="true">
       <line x1={mx - 20} x2={w - mx + 20} y1={h} y2={h} className="axis" />
-      <motion.path d={path} className="cline" initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, delay: d, ease: 'easeInOut' }} />
+      <motion.path d={path} className="cline" initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: at(d), ease: EASE }} />
       {values.map((v, i) => (
-        <motion.g key={i} initial={still ? false : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: d + 0.2 + i * 0.22, duration: 0.4 }} style={{ transformOrigin: `${x(i)}px ${y(v)}px` }}>
+        <motion.g key={i} initial={still ? false : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: at(d) + 0.1 + i * 0.1, duration: 0.35, ease: EASE }} style={{ transformOrigin: `${x(i)}px ${y(v)}px` }}>
           {i === low && <circle cx={x(i)} cy={y(v)} r={22} className="pulse" />}
           <circle cx={x(i)} cy={y(v)} r={i === low ? 14 : 9} className={i === low ? 'cdot low' : 'cdot'} />
         </motion.g>
@@ -240,7 +245,7 @@ function Iteration() {
     <div className="pad col">
       <Head lines={['Many rounds of work, not one.']} />
       <div className="tl">
-        <motion.div className="tl-line" initial={still ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.2, delay: 0.3, ease: EASE }} />
+        <motion.div className="tl-line" initial={still ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: at(0.3), ease: EASE }} />
         {STAGES.map(([t, s], i) => (
           <R key={t} d={0.35 + i * 0.14} y={10} className="tl-s">
             <span className={`tl-dot${i === STAGES.length - 1 ? ' last' : ''}`} />
@@ -337,7 +342,7 @@ function WireCamera() {
     <div className="wf wf-cam">
       <div className="wf-top">Scan your fit</div>
       <div className="wf-view">
-        <svg viewBox="0 0 120 200" className="wf-body" aria-hidden="true"><circle cx="60" cy="34" r="18" /><path d="M24 196V100c0-22 16-38 36-38s36 16 36 38v96" /></svg>
+        <span className="wf-body"><Icon.body size={150} /></span>
         <span className="c tl" /><span className="c tr" /><span className="c bl" /><span className="c br" />
       </div>
       <div className="wf-note">Stand 6 ft back. Arms out.</div>
@@ -434,7 +439,7 @@ function Decisions() {
 function Innovation() {
   const still = useStatic();
   const [merged, setMerged] = useState(still);
-  useEffect(() => { if (still) return; const t = setTimeout(() => setMerged(true), 1500); return () => clearTimeout(t); }, [still]);
+  useEffect(() => { if (still) return; const t = setTimeout(() => setMerged(true), 1300); return () => clearTimeout(t); }, [still]);
   const chips = ['Forms', 'Chat', 'Sizing', 'Sheets', 'Template', 'Portal'];
   const rows = [
     ['Sizing help', 'Built in, in plain words'],
@@ -451,12 +456,12 @@ function Innovation() {
               <motion.span key={c} className="mchip"
                 initial={still ? false : { opacity: 0, y: 16 }}
                 animate={merged ? { opacity: 0.18, x: 0, y: 0, scale: 0.92 } : { opacity: 1, y: 0 }}
-                transition={merged ? { duration: 0.5, delay: i * 0.05, ease: EASE } : { duration: 0.5, delay: 0.3 + i * 0.07, ease: EASE }}
+                transition={merged ? { duration: 0.45, delay: i * 0.03, ease: EASE } : { duration: DUR, delay: at(0.6) + i * 0.04, ease: EASE }}
               >{c}</motion.span>
             ))}
           </div>
-          <motion.span className="merge-arrow" initial={still ? false : { opacity: 0, x: -10 }} animate={merged ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.3 }}><Icon.arrow size={44} /></motion.span>
-          <motion.span className="mchip big" initial={still ? false : { opacity: 0, scale: 0.6 }} animate={merged ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.45, type: 'spring', stiffness: 300, damping: 20 }}>Fit Check</motion.span>
+          <motion.span className="merge-arrow" initial={still ? false : { opacity: 0, x: -10 }} animate={merged ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.15, duration: 0.4, ease: EASE }}><Icon.arrow size={44} /></motion.span>
+          <motion.span className="mchip big" initial={still ? false : { opacity: 0, scale: 0.92 }} animate={merged ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.25, duration: 0.5, ease: EASE }}>Fit Check</motion.span>
         </div>
         <div className="cmp">
           {rows.map(([a, b], i) => (
@@ -607,7 +612,7 @@ function section(n) {
     return (
       <div className="pad sec">
         <div className="sec-num" aria-hidden="true">
-          <motion.span initial={still ? false : { y: '100%' }} animate={{ y: '0%' }} transition={{ duration: 1, ease: EASE }}>{String(n).padStart(2, '0')}</motion.span>
+          <motion.span initial={still ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: DUR + 0.1, delay: at(0), ease: EASE }}>{String(n).padStart(2, '0')}</motion.span>
         </div>
         <div className="sec-body">
           <Head as="h2" className="d-h1 sec-t" lines={[t]} d={0.15} />
@@ -617,7 +622,7 @@ function section(n) {
           {SECTIONS.map((x, i) => (
             <li key={x.t} className={i + 1 === n ? 'on' : i + 1 < n ? 'done' : ''}>
               <span className="sec-track">
-                <motion.i initial={still || i + 1 !== n ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: 0.5, ease: EASE }} />
+                <motion.i initial={still || i + 1 !== n ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.8, delay: at(0.6), ease: EASE }} />
               </span>
               <b>{String(i + 1).padStart(2, '0')}</b>{x.t}
             </li>
