@@ -272,7 +272,7 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 .pv-arrow { color: var(--red); }
 .vtag { font-size: 20px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #ececea; }
 .vtag.red { background: var(--red); color: #fff; }
-.pv-cap { font-size: 22px; color: var(--mute); max-width: 340px; text-align: center; }
+.pv-cap { font-size: 22px; color: var(--mute); max-width: 460px; text-align: center; line-height: 1.35; }
 .pv-desk { width: 680px; height: 619px; display: grid; place-items: center; background: #f3f3f1; border-radius: 26px; }
 .pv-desk img { width: 96%; border-radius: 10px; box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.3); filter: grayscale(1); }
 
@@ -442,7 +442,7 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 
 /* ── thank you ─────────────────────────────────────────────── */
 .thanks .d-h1.xl { font-size: 176px; }
-.thanks-q { font-size: 64px; font-weight: 500; letter-spacing: -0.03em; color: var(--mute-d); margin-top: 8px; }
+.thanks-q { font-size: 64px; font-weight: 500; letter-spacing: -0.03em; color: var(--mute-d); margin-top: 36px; }
 .thanks-team { font-size: 30px; color: #fff; margin-top: 56px; }
 .thanks-more { display: flex; align-items: center; gap: 24px; margin-top: 28px; font-size: 26px; color: var(--mute-d); }
 .thanks-more .pill-btn { text-decoration: none; }

@@ -362,7 +362,7 @@ function WireScore() {
 }
 const PIVOTS = [
   { n: 1, t: 'Camera → reference', why: 'Privacy and accuracy doubts.', src: 'Critique and testing', V1: WireCamera, v2: `/r/${DEMO_TOKEN}`, v2cap: 'Starts from a size and brand they know' },
-  { n: 2, t: 'Score → reasoning', why: 'Users asked what the % meant.', src: 'Usability testing', V1: WireScore, v2: '/r/sofia-k2r/done', v2cap: 'A size, and the reasons in plain words' },
+  { n: 2, t: 'Score → reasoning', why: 'Users asked what the % meant.', src: 'Usability testing', V1: WireScore, v2: '/r/sofia-k2r/done', v2cap: 'A size and the reasons, in plain words. No uncertain percentage.' },
   { n: 3, t: 'Generic → tailored', why: 'Seven typed measurements nobody knows. Repeat orders and kids’ growth need their own paths.', src: 'Research', V1img: 'v1-dung-finder.webp', v1cap: 'Measurement fit finder, desktop', v2: '/r/mia-7kq', v2cap: 'A parent gets a growth check instead' },
   { n: 4, t: 'Setup → triage', why: 'Setup felt long; coaches need “Needs a look”.', src: 'Usability testing', V1img: 'v1-org-setup.webp', v1cap: 'Desktop setup, one long form', v2: '/coach', v2cap: 'The roster leads with who needs a look' },
 ];
