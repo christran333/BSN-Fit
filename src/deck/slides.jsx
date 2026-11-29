@@ -343,7 +343,7 @@ function WireCamera() {
       <div className="wf-top">Scan your fit</div>
       <div className="wf-view">
         <span className="wf-body"><Icon.body size={150} /></span>
-        <span className="c tl" /><span className="c tr" /><span className="c bl" /><span className="c br" />
+        <span className="c c-tl" /><span className="c c-tr" /><span className="c c-bl" /><span className="c c-br" />
       </div>
       <div className="wf-note">Stand 6 ft back. Arms out.</div>
       <div className="wf-shutter"><span /></div>
