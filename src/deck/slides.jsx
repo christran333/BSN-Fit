@@ -7,6 +7,7 @@ import { TEAM, DEMO_TOKEN, store } from '../store.js';
 
 const BASE = import.meta.env.BASE_URL;
 const img = (f) => `${BASE}deck/${f}`;
+const CONTACT = 'christophertran2005@gmail.com';
 const COACH = TEAM.coach; // "Coach Newman", same as the app and the film
 
 /* Slide copy lives right here in the JSX. Each slide is { id, theme, title, Body }.
@@ -582,6 +583,9 @@ function Closing() {
       <R d={1.2} className="close-foot">
         <span>Thank you. Questions?</span>
         <em>Seulgi Kim · Dung Nguyen · Christopher Tran</em>
+      </R>
+      <R d={1.35} className="close-more">
+        <span>Want a deeper dive? See how it was built? Email <a href={`mailto:${CONTACT}?subject=${encodeURIComponent('Fit Check')}`}>{CONTACT}</a></span>
         {ctl && <button className="pill-btn ghost" onClick={() => ctl.go(FILM_INDEX)}><Icon.play size={18} />Replay film</button>}
       </R>
     </div>
