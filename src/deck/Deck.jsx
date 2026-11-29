@@ -37,17 +37,15 @@ function useCanvas() {
 }
 
 // ── presentation timer: counts up to the 7-minute slot ─────────────
-// Starts by itself when you move past the title slide; click (or T) to
-// start/pause. Kept in sessionStorage, so a refresh mid-talk keeps the time.
+// A switch: it only runs when you click it (or press T); click again to pause. Kept in sessionStorage, so a refresh mid-talk keeps the time.
 const LIMIT = 7 * 60;
 const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
-function useTimer(index) {
+function useTimer() {
   const load = () => { try { return JSON.parse(sessionStorage.getItem('fc-timer')) || { acc: 0, since: null }; } catch { return { acc: 0, since: null }; } };
   const [t, setT] = useState(load);
   const [, tick] = useState(0);
   useEffect(() => { try { sessionStorage.setItem('fc-timer', JSON.stringify(t)); } catch { /* ignore */ } }, [t]);
   useEffect(() => { if (!t.since) return undefined; const id = setInterval(() => tick((x) => x + 1), 250); return () => clearInterval(id); }, [t.since]);
-  useEffect(() => { if (index > 0) setT((v) => (v.since || v.acc ? v : { acc: 0, since: Date.now() })); }, [index]);
   const toggle = useCallback(() => setT((v) => (v.since ? { acc: v.acc + Date.now() - v.since, since: null } : { ...v, since: Date.now() })), []);
   const reset = useCallback(() => setT({ acc: 0, since: null }), []);
   return { sec: (t.acc + (t.since ? Date.now() - t.since : 0)) / 1000, running: !!t.since, toggle, reset };
@@ -71,7 +69,7 @@ export default function Deck() {
   if (!seeded) { seeded = true; store.scenario(DEMO_TOKEN, 'first', false); }
 
   const canvas = useCanvas();
-  const timer = useTimer(index);
+  const timer = useTimer();
   const [demo, setDemo] = useState(false); // a live phone has the keyboard
   const [idle, setIdle] = useState(false);
 
@@ -149,8 +147,8 @@ export default function Deck() {
           <a className="chrome home" href="#/home" title="Home"><Mark size={22} />Fit Check</a>
 
           <div className={`timer${timer.running ? ' running' : ''}${timer.sec >= LIMIT - 60 && timer.sec < LIMIT ? ' warn' : ''}${timer.sec >= LIMIT ? ' over' : ''}`} role="timer" aria-label={`Presentation time ${fmt(timer.sec)} of 7:00`}>
-            <button onClick={timer.toggle} title={timer.running ? 'Pause timer (T)' : 'Start timer (T)'}>
-              <span className="t-dot" aria-hidden="true" />{fmt(timer.sec)}<em>/ 7:00</em>
+            <button onClick={timer.toggle} aria-pressed={timer.running} title={timer.running ? 'Pause timer (T)' : 'Start timer (T)'}>
+              {timer.running ? <Icon.pause size={14} /> : <Icon.play size={14} />}{fmt(timer.sec)}<em>/ 7:00</em>
             </button>
             <button className="t-reset" onClick={timer.reset} aria-label="Reset timer" title="Reset timer"><Icon.reset size={16} /></button>
           </div>

@@ -441,8 +441,7 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 .timer button:hover { background: rgba(127, 127, 127, 0.18); }
 .timer .t-reset { width: 30px; padding: 0; justify-content: center; opacity: 0.7; }
 .timer em { font-style: normal; opacity: 0.5; }
-.timer .t-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.35; }
-.timer.running .t-dot { background: #22a559; opacity: 1; }
-.timer.warn .t-dot { background: #f5a524; }
+.timer.running button:first-child svg { color: #22a559; }
+.timer.warn button:first-child svg { color: #f5a524; }
 .timer.over { background: var(--red); color: #fff !important; }
-.timer.over .t-dot { background: #fff; }
+.timer.over button:first-child svg { color: #fff; }
