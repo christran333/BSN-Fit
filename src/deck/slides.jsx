@@ -43,8 +43,8 @@ function Jordan() {
   return (
     <div className="pad split">
       <div className="col">
-        <Head lines={['Jordan has to pick a size', 'she can’t try on']} />
-        <R d={0.35} className="d-lede">Jordan Lee is 17 and plays for {TEAM.short} girls varsity. {COACH} just texted a link to order uniforms.</R>
+        <Head lines={['Jordan is an athlete who has to', 'pick a size she can’t try on']} />
+        <R d={0.35} className="d-lede">Jordan Lee is 17 and plays for {TEAM.short} girls varsity. Today the ask is a text from {COACH}’s own phone.</R>
         <ul className="pts">
           {pts.map(([Ic, t], i) => (
             <R as="li" key={i} d={0.55 + i * 0.12} x={-16} y={0}>
@@ -54,7 +54,7 @@ function Jordan() {
         </ul>
       </div>
       <R d={0.3} y={40} className="phone-col">
-        <LivePhone path={`/sms/${DEMO_TOKEN}`} scale={0.92} label="Jordan’s text thread" />
+        <LivePhone path="/text/coach" scale={0.92} live={false} label="A text from the coach today" />
       </R>
     </div>
   );

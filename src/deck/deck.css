@@ -663,3 +663,8 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 .slide-no em { font-style: normal; opacity: 0.5; }
 .theme-dark .slide-no, .theme-red .slide-no { color: #fff; }
 @media print { .slide-no { display: none; } }
+/* film: as tall as fits above the nav bar (the bar is fixed in screen pixels, so its height in canvas units grows as the canvas shrinks) */
+.film-box { width: auto; height: min(788px, calc(1080px + var(--ey, 0px) - 250px - 120px / var(--s, 1))); max-width: 1520px; }
+.film-box video:fullscreen { object-fit: contain; background: #000; }
+.deck .chrome.nav.away:not(:focus-within) { opacity: 0; pointer-events: none; transform: translate(-50%, 8px); }
+@media (max-height: 640px) { .slide-no { right: 10px; bottom: 8px; font-size: 11px; padding: 5px 8px; } }

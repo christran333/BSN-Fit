@@ -36,7 +36,7 @@ export default function PhoneFrame({ path, children, overlay }) {
     Also used on its own by the presentation's embedded phones (?embed). */
 export function PhoneScreen({ path, children, overlay }) {
   return (
-    <div className={`phone-screen${path.startsWith('/sms') ? ' is-sms' : ''}`}>
+    <div className={`phone-screen${/^\/(sms|text)\//.test(path) ? ' is-sms' : ''}`}>
         <div className="phone-island" aria-hidden="true" />
         <div className="phone-status" aria-hidden="true">
           <span>9:41</span>
@@ -51,7 +51,7 @@ export function PhoneScreen({ path, children, overlay }) {
             <rect x="67" y="4.5" width="2" height="4" rx="1" fill="currentColor" />
           </svg>
         </div>
-        {!path.startsWith('/sms') && <div className="phone-url" aria-hidden="true">
+        {!/^\/(sms|text)\//.test(path) && <div className="phone-url" aria-hidden="true">
           <svg width="11" height="13" viewBox="0 0 11 13">
             <rect x="1" y="5.5" width="9" height="7" rx="1.5" fill="currentColor" />
             <path d="M3 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="currentColor" strokeWidth="1.4" fill="none" />

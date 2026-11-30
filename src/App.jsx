@@ -8,6 +8,7 @@ import AddPlayer from './screens/AddPlayer.jsx';
 import PlayerPage from './screens/PlayerPage.jsx';
 import FitCheck from './screens/FitCheck.jsx';
 import Result from './screens/Result.jsx';
+import CoachText from './screens/CoachText.jsx';
 import Sms from './screens/Sms.jsx';
 import CoachSetup from './screens/CoachSetup.jsx';
 import ImportRoster from './screens/ImportRoster.jsx';
@@ -15,6 +16,7 @@ import Notice from './components/Notice.jsx';
 
 function screenFor(path, data) {
   let m;
+  if (path === '/text/coach') return <CoachText />;
   if (path === '/coach' || path === '/') return <CoachDashboard data={data} />;
   if (path === '/coach/setup') return <CoachSetup data={data} step="order" />;
   if (path === '/coach/setup/roster') return <CoachSetup data={data} step="roster" />;

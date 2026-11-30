@@ -72,6 +72,7 @@ export default function Deck() {
   const timer = useTimer();
   const [demo, setDemo] = useState(false); // a live phone has the keyboard
   const [idle, setIdle] = useState(false);
+  const [navNear, setNavNear] = useState(false); // the slide nav only shows with the pointer near the bottom, so it never sits over a slide while presenting
 
   const go = useCallback((i) => goRoute(`/deck/${Math.min(Math.max(i, 0), N - 1) + 1}`), []);
   // read the slide from the URL at the moment of the key press, so fast presses never use a stale number
@@ -112,7 +113,10 @@ export default function Deck() {
   // hide the controls when the mouse rests
   useEffect(() => {
     let t;
-    const wake = () => { setIdle(false); clearTimeout(t); t = setTimeout(() => setIdle(true), 2200); };
+    const wake = (e) => {
+      setIdle(false); clearTimeout(t); t = setTimeout(() => setIdle(true), 2200);
+      if (e) setNavNear(e.clientY > window.innerHeight - 180);
+    };
     wake();
     window.addEventListener('mousemove', wake);
     return () => { clearTimeout(t); window.removeEventListener('mousemove', wake); };
@@ -125,7 +129,7 @@ export default function Deck() {
     <DeckCtl.Provider value={ctl}>
       <MotionConfig reducedMotion="user">
         <div className={`deck theme-${slide.theme}${idle ? ' idle' : ''}`}>
-          <div className="canvas" style={{ width: canvas.w, height: canvas.h, '--ey': `${(canvas.h - 1080) / 2}px`, transform: `translate(-50%, -50%) scale(${canvas.s})` }}>
+          <div className="canvas" style={{ width: canvas.w, height: canvas.h, '--ey': `${(canvas.h - 1080) / 2}px`, '--s': canvas.s, transform: `translate(-50%, -50%) scale(${canvas.s})` }}>
             {/* One slide mounted at a time: the old one goes immediately and the new one
                 fades in over the deck background (same colour), so nothing can get stuck
                 half-way, however fast you press the keys or which way you go. */}
@@ -156,7 +160,7 @@ export default function Deck() {
             <button className="t-reset" onClick={timer.reset} aria-label="Reset timer" title="Reset timer"><Icon.reset size={16} /></button>
           </div>
 
-          <nav className="chrome nav" aria-label="Slides">
+          <nav className={`chrome nav${navNear ? '' : ' away'}`} aria-label="Slides">
             <button className="nav-btn" onClick={() => step(-1)} disabled={index === 0} aria-label="Previous slide"><Icon.left size={20} /></button>
             <div className="dots">
               {SLIDES.map((s, i) => (
