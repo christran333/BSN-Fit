@@ -635,3 +635,6 @@ html.embed .phone-screen { border-radius: 0; height: 100%; }
 html.embed .phone-island, html.embed .phone-home { display: block; }
 html.embed .phone-status, html.embed .phone-url { display: flex; }
 html.embed .demo-bar { display: none !important; }
+/* in the deck's phone the banner drops in below the Dynamic Island, clear of the frame */
+html.embed .notice-wrap { top: 56px; left: 12px; right: 12px; }
+.help-body.help-note { padding-left: 10px; }

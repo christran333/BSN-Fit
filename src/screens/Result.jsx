@@ -121,7 +121,7 @@ export default function Result({ data, token }) {
             <svg className="help-chev" width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" /></svg>
           </button>
           {open === 'note' && (
-            <div className="help-body">
+            <div className="help-body help-note">
               <input className="input" id="nt" aria-label="Note for your coach" value={note} placeholder="Anything we should know?" onChange={(e) => setNote(e.target.value)} onBlur={() => save()} />
             </div>
           )}
