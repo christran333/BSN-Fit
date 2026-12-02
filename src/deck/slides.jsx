@@ -34,19 +34,18 @@ function Title() {
 }
 
 // ── the two people every order runs through ─────────────────────
-/* QUOTES: replace `text` with exact interview wording and set `exact: true`.
-   Until then the slide credits them as paraphrased, so nothing is presented as a verbatim quote that isn't one. */
+/* Quotes are the "thoughts" row of the team's journey maps (built from the UTD interviews). */
 const PEOPLE_INTRO = [
   {
     key: 'athlete', photo: 'person-athlete.webp', icon: 'run', role: 'Athlete',
     name: 'Jordan, 17', sub: `${TEAM.short} girls varsity`,
-    quote: { text: 'Every brand fits different, so I just guess and hope it’s right.', from: 'Athlete, club soccer', exact: false },
+    quote: { text: 'Is this vendor’s sizing the same as what I normally wear?', from: 'Player journey map, from interviews at UTD' },
     facts: ['Gets a text asking for a size', 'Can’t try anything on first', 'Custom jerseys can’t be returned'],
   },
   {
     key: 'coach', photo: 'person-coach.webp', icon: 'whistle', role: 'Coach',
     name: COACH, sub: 'Orders for the whole team',
-    quote: { text: 'Every season I copy everyone’s sizes into the vendor’s sheet by hand.', from: 'Organizer, club powerlifting', exact: false },
+    quote: { text: 'What size will actually fit them? Charts don’t match.', from: 'Organizer journey map, from interviews at UTD' },
     facts: ['Collects 30 to 70 items per order', 'Chases missing sizes by text', 'Re-keys it all for the vendor'],
   },
 ];
@@ -71,7 +70,7 @@ function People() {
             <PersonPhoto file={p.photo} icon={p.icon} />
             <div className="pp-body">
               <div className="pp-who"><span className="d-tag red">{p.role}</span><b>{p.name}</b><span>{p.sub}</span></div>
-              <blockquote className="pp-q">“{p.quote.text}”<cite>{p.quote.from}{p.quote.exact ? '' : ' · paraphrased from interviews'}</cite></blockquote>
+              <blockquote className="pp-q">“{p.quote.text}”<cite>{p.quote.from}</cite></blockquote>
               <ul className="pp-facts">{p.facts.map((f) => <li key={f}>{f}</li>)}</ul>
             </div>
           </R>
@@ -139,7 +138,7 @@ function MiniPortal() {
 const MESS = [
   { k: 'Forms', ic: 'form', C: MiniForm, x: 30, y: 40, w: 300, r: -6 },
   { k: 'Group chat', ic: 'chat', C: MiniChat, x: 300, y: 190, w: 330, r: 4 },
-  { k: 'Size chart / AI', ic: 'ruler', C: MiniChart, x: 640, y: 10, w: 330, r: -3 },
+  { k: 'Size chart / ChatGPT', ic: 'ruler', C: MiniChart, x: 640, y: 10, w: 330, r: -3 },
   { k: 'Spreadsheet', ic: 'sheet', C: MiniSheet, x: 960, y: 230, w: 360, r: 5 },
   { k: 'Vendor template', ic: 'template', C: MiniTemplate, x: 1300, y: 30, w: 330, r: 7 },
   { k: 'Vendor portal', ic: 'store', C: MiniPortal, x: 640, y: 330, w: 330, r: -5 },
@@ -214,58 +213,60 @@ function Research() {
 }
 
 // ── 05 · journeys ───────────────────────────────────────────────
-// v: how the person feels at that stage, 1 = confident, 0 = stressed
+// From the team's journey maps (interviews with powerlifting and soccer club organizers and players at UTD).
+// Each step: [stage, what they're thinking, emotion, v] with v = 1 positive, 0 negative.
 const JOURNEYS = [
   {
-    who: 'Athlete', q: '“Will this actually fit me?”', low: 1,
+    who: 'Athlete', low: 1, lowWhy: 'Has to choose without trying it on, and S/M/L changes from vendor to vendor',
     steps: [
-      ['Request', 'Coach texts for a size', 0.83],
-      ['Guess', 'No try-on, every brand fits different', 0.12],
-      ['Submit', 'Sends a best guess', 0.52],
-      ['Wait', 'Weeks until the order ships', 0.44],
-      ['Receive', 'The jerseys arrive', 0.68],
-      ['Surprise', 'Too tight or too baggy, no returns', 0.36],
+      ['Asked for size', 'What size should I put?', 'Neutral', 0.86],
+      ['Figure out size', 'Is this vendor’s sizing the same as what I normally wear?', 'Uncertain', 0.12],
+      ['Submit size', 'I think this should fit.', 'Cautious', 0.5],
+      ['Wait for order', 'I hope I chose the right size.', 'Anxious', 0.46],
+      ['Receive uniform', 'This feels smaller, or larger, than I expected.', 'Disappointed', 0.36],
+      ['Wear it', 'Can I actually move comfortably in this?', 'Content', 0.9],
     ],
   },
   {
-    who: 'Coach', q: '“Did I get everyone’s size right?”', low: 2,
+    who: 'Coach', low: 2, lowWhy: 'Falls back on ChatGPT, because no tool links measurements to vendor sizes',
     steps: [
-      ['Ask', 'Sends a form or a text', 0.9],
-      ['Chase', 'Follows up with who hasn’t answered', 0.5],
-      ['Resolve', 'Settles “M or L?” by guessing', 0.07],
-      ['Copy', 'Re-keys sizes into the vendor template', 0.36],
-      ['Confirm', 'Double-checks the order', 0.66],
-      ['Order', 'Submits and hopes it’s right', 0.82],
+      ['Plan order', 'What vendor and blank should we use?', 'Manageable', 0.9],
+      ['Collect sizes', 'Who hasn’t responded yet?', 'Frustrated', 0.58],
+      ['Resolve uncertainty', 'What size will actually fit them? Charts don’t match.', 'Anxious', 0.1],
+      ['Prepare order', 'Did I copy everything correctly? So many tabs open.', 'Tedious', 0.6],
+      ['Final check', 'What if someone changes their mind at the last second?', 'Worried', 0.5],
+      ['Submit and receive', 'I hope the sizes are right. No returns possible.', 'Relieved, nervous', 0.66],
     ],
   },
 ];
-const JW = 1380, JH = 150;
+const JW = 1380, JH = 104;
 function JourneyRow({ j, d }) {
   const still = useStatic();
   const n = j.steps.length;
   const x = (i) => ((i + 0.5) * JW) / n;
-  const y = (v) => 16 + (1 - v) * (JH - 32);
-  const path = j.steps.map((st, i) => `${i ? 'L' : 'M'} ${x(i)} ${y(st[2])}`).join(' ');
+  const y = (v) => 14 + (1 - v) * (JH - 28);
+  // smooth curve: each segment eases in and out horizontally, like the original maps
+  const path = j.steps.map((st, i) => { if (!i) return `M ${x(0)} ${y(st[3])}`; const h = (x(i) - x(i - 1)) / 2; return `C ${x(i - 1) + h} ${y(j.steps[i - 1][3])} ${x(i) - h} ${y(st[3])} ${x(i)} ${y(st[3])}`; }).join(' ');
   return (
     <R d={d} className="jm-row">
-      <div className="jm-who"><span className="d-tag red">{j.who}</span><b>{j.q}</b></div>
+      <div className="jm-who"><span className="d-tag red">{j.who}</span><b>Lowest at {j.steps[j.low][0].toLowerCase()}</b><span>{j.lowWhy}</span></div>
       <div className="jm-main">
-        <div className="jm-steps">
-          {j.steps.map(([t, s], i) => (
-            <div key={t} className={`jm-step${i === j.low ? ' low' : ''}`}><b>{t}</b><span>{s}</span></div>
-          ))}
-        </div>
         <svg className="jm-curve" viewBox={`0 0 ${JW} ${JH}`} aria-hidden="true">
           <line x1="0" x2={JW} y1={JH / 2} y2={JH / 2} className="mid" />
           <motion.path d={path} className="cline" initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: at(d + 0.3), ease: EASE }} />
           {j.steps.map((st, i) => (
             <g key={i}>
-              {i === j.low && <circle cx={x(i)} cy={y(st[2])} r={24} className="pulse" />}
-              <circle cx={x(i)} cy={y(st[2])} r={i === j.low ? 13 : 8} className={i === j.low ? 'cdot low' : 'cdot'} />
+              {i === j.low && <circle cx={x(i)} cy={y(st[3])} r={22} className="pulse" />}
+              <circle cx={x(i)} cy={y(st[3])} r={i === j.low ? 12 : 7} className={i === j.low ? 'cdot low' : 'cdot'} />
             </g>
           ))}
         </svg>
-        <div className="jm-axis"><span>Confident</span><span>Stressed</span></div>
+        <div className="jm-axis"><span>Positive</span><span>Negative</span></div>
+        <div className="jm-steps">
+          {j.steps.map(([t, q, e], i) => (
+            <div key={t} className={`jm-step${i === j.low ? ' low' : ''}`}><b>{t}</b><q>{q}</q><em>{e}</em></div>
+          ))}
+        </div>
       </div>
     </R>
   );
