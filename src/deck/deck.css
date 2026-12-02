@@ -807,3 +807,9 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 .vo-c.led { background: var(--ink); color: #fff; }
 .vo-c.led .d-tag { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: transparent; }
 .vo-led { display: inline-flex; align-items: center; gap: 8px; font-size: 19px; color: #ff9aa8; font-weight: 500; }
+.vo-bottom { margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.vo-bottom .foot-note { margin: 0; }
+/* a tall research board: full width, scroll to read */
+.lb-imgs.tall { display: block; overflow-y: auto; cursor: default; scrollbar-width: thin; }
+.lb-imgs.tall img { display: block; width: min(100%, 1500px); max-height: none; margin: 0 auto; }
+.pill-btn.line { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); height: 52px; font-size: 20px; } .pill-btn.line:hover { background: #f3f3f1; }

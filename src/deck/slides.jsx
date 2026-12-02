@@ -186,6 +186,7 @@ const VOICES = [
   { who: 'Athlete', q: 'I use other items that [I] have purchased as references when picking what size to choose.', led: 'Became the reference-item fit check' },
 ];
 function Voices() {
+  const [open, setOpen] = useState(false);
   return (
     <div className="pad col">
       <Head lines={['In their own words']} />
@@ -197,7 +198,11 @@ function Voices() {
           </R>
         ))}
       </div>
-      <R d={1.0} className="foot-note">Six interviews with club organizers, athletes and parents · quotes verbatim</R>
+      <R d={1.0} className="vo-bottom">
+        <span className="foot-note">Quotes verbatim from our interviews with club organizers, athletes and parents</span>
+        <button className="pill-btn line" onClick={() => setOpen(true)}><Icon.expand size={20} />See all 7 empathy maps</button>
+      </R>
+      <Lightbox gallery={open && { title: 'Empathy maps · 3 organizers, 4 athletes and parents', images: ['empathy-maps.webp'], tall: true }} onClose={() => setOpen(false)} />
     </div>
   );
 }
@@ -411,7 +416,7 @@ function Lightbox({ gallery, onClose }) {
       {gallery && (
         <motion.div className="lightbox" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
           <div className="lb-head"><b>{gallery.title}</b><button className="icon-btn" onClick={onClose} aria-label="Close"><Icon.close size={28} /></button></div>
-          <motion.div className={`lb-imgs${gallery.wide ? ' wide' : ''}`} initial={{ y: 30, scale: 0.97 }} animate={{ y: 0, scale: 1 }} transition={{ duration: 0.4, ease: EASE }}>
+          <motion.div className={`lb-imgs${gallery.wide ? ' wide' : ''}${gallery.tall ? ' tall' : ''}`} onClick={gallery.tall ? (e) => e.stopPropagation() : undefined} initial={{ y: 30, scale: 0.97 }} animate={{ y: 0, scale: 1 }} transition={{ duration: 0.4, ease: EASE }}>
             {gallery.images.map((f) => <img key={f} src={img(f)} alt="" />)}
           </motion.div>
         </motion.div>
