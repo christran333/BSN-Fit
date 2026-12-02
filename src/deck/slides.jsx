@@ -22,7 +22,7 @@ function Title() {
         <R className="brand-row" y={10}><Mark size={44} /><span>Fit Check</span><i />BSN Sports × ATCM 4341</R>
         <div className="grow" />
         <Head as="h1" className="d-h1 xl" lines={['Fit Check']} d={0.15} />
-        <R d={0.6} className="d-lede on-dark title-lede">A mobile web app for getting team uniform sizes right the first time</R>
+        <R d={0.6} className="d-lede on-dark title-lede">A mobile website for getting team uniform sizes right the first time</R>
         <div className="grow" />
         <R d={0.85} className="title-foot">
           <span>Seulgi Kim</span><span>Dung Nguyen</span><span>Christopher Tran</span>
@@ -68,7 +68,7 @@ function People() {
           </R>
         ))}
       </div>
-      <R d={1.0} className="pp-foot"><Icon.phone size={26} /><span>We built Fit Check as a <b>mobile web app</b> for both of them. It opens from a text: no download, no account.</span></R>
+      <R d={1.0} className="pp-foot"><Icon.phone size={26} /><span>We built Fit Check as a <b>mobile website</b> for both of them. It opens from a text: no app, no download, no account.</span></R>
     </div>
   );
 }
@@ -346,10 +346,10 @@ function Pov() {
 const STAGES = [
   ['Sketch', 'Camera scan, % score, 8-step setup'],
   ['Lo-fi', 'Player, organizer and shopper concepts'],
-  ['Test 1', '“What does 72% mean?”'],
+  ['Test 1', 'A 72% match felt inaccurate, not reassuring'],
   ['Revision', 'Reference item, plain-word reasons'],
   ['Test 2', 'Coaches want “Needs a look”'],
-  ['Hi-fi', 'Phone web app, live today'],
+  ['Hi-fi', 'Mobile website, live today'],
 ];
 const GALLERIES = {
   player: { title: 'Player flow · lo-fi wireframes', images: ['v1-player-flow.webp'] },
@@ -481,9 +481,9 @@ function WireScore() {
 }
 const PIVOTS = [
   { n: 1, t: 'Camera → Reference', why: 'Privacy, feasibility and accuracy doubts.', src: 'Critique and testing', V1: WireCamera, v2: `/r/${DEMO_TOKEN}`, v2cap: 'Starts from a size and brand they know' },
-  { n: 2, t: 'Score → Reasoning', why: 'Users asked what the % meant.', src: 'Usability testing', V1: WireScore, v2: '/r/sofia-k2r/done', v2cap: 'A size and the reasons, in plain words. No uncertain percentage.' },
-  { n: 3, t: 'Generic → Tailored', why: 'Seven typed measurements nobody knows. Returning players and growing kids need their own paths.', src: 'Research', V1img: 'v1-dung-finder.webp', v1cap: 'Measurement fit finder, desktop', v2: '/r/mia-7kq', v2cap: 'A parent gets a growth check, built on last season’s data when we have it.' },
-  { n: 4, t: 'Long setup → Needs a look', why: 'Setup felt long; coaches need “Needs a look”.', src: 'Usability testing', V1img: 'v1-org-setup.webp', v1cap: 'Desktop setup, one long form', v2: '/coach', v2cap: 'The roster leads with who needs a look' },
+  { n: 2, t: 'Score → Reasoning', why: 'Anything under 100% felt inaccurate, so the score hurt trust.', src: 'Usability testing', V1: WireScore, v2: '/r/sofia-k2r/done', v2cap: 'A size and the reasons, in plain words. No uncertain percentage.' },
+  { n: 3, t: 'Generic → Tailored', why: 'Nobody does lay-flat measurements, and most people aren’t on a desktop.', src: 'Research', V1img: 'v1-dung-finder.webp', v1cap: 'Measurement fit finder, desktop', v2: '/r/mia-7kq', v2cap: 'A mobile website opened from a text, built on last season’s data' },
+  { n: 4, t: 'Desktop setup → Needs a look', why: 'Uploading and managing a roster on desktop was too confusing for coaches.', src: 'Usability testing', V1img: 'v1-org-setup.webp', v1cap: 'Desktop setup, one long form', v2: '/coach', v2cap: 'On the phone, the roster leads with who needs a look' },
 ];
 function Pivots() {
   const ctl = useDeckCtl();
@@ -605,7 +605,7 @@ function Innovation() {
             <R key={a} d={1.9 + i * 0.12} className="cmp-r"><span>{a}</span><b>{b}</b></R>
           ))}
         </div>
-        <R d={2.4} className="d-lede sm">Retail fit tools help one shopper at a time. <b className="ink">Fit Check is built for the whole team.</b></R>
+        <R d={2.4} className="d-lede sm">Retail fit tools help one shopper at a time. <b className="ink">Fit Check is a mobile website built for the whole team</b>, with no app to download.</R>
       </div>
       <R d={0.3} y={40} className="phone-col">
         <LivePhone path="/coach" scale={0.92} label="Coach dashboard" />
@@ -804,7 +804,7 @@ const SECTIONS = [
   { t: 'What we learned', s: 'Six interviews and two journey maps' },
   { t: 'The problem', s: 'Where sizing breaks down' },
   { t: 'How we got here', s: 'Four rounds of changes from testing' },
-  { t: 'What we built', s: 'A mobile web app for the whole team’s sizing' },
+  { t: 'What we built', s: 'A mobile website for the whole team’s sizing. No app to download.' },
 ];
 function section(n) {
   const { t, s: sub } = SECTIONS[n - 1];
