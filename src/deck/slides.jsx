@@ -34,18 +34,18 @@ function Title() {
 }
 
 // ── the two people every order runs through ─────────────────────
-/* Quotes are the "thoughts" row of the team's journey maps (built from the UTD interviews). */
+/* Quotes are verbatim from the team's interview empathy maps. */
 const PEOPLE_INTRO = [
   {
     key: 'athlete', photo: 'person-athlete.webp', icon: 'run', role: 'Athlete',
     name: 'Jordan, 17', sub: `${TEAM.short} girls varsity`,
-    quote: { text: 'Is this vendor’s sizing the same as what I normally wear?', from: 'Player journey map, from interviews at UTD' },
+    quote: { text: 'I never feel confident buying anything online.', from: 'Athlete interview' },
     facts: ['Gets a text asking for a size', 'Can’t try anything on first', 'Custom jerseys can’t be returned'],
   },
   {
     key: 'coach', photo: 'person-coach.webp', icon: 'whistle', role: 'Coach',
     name: COACH, sub: 'Orders for the whole team',
-    quote: { text: 'What size will actually fit them? Charts don’t match.', from: 'Organizer journey map, from interviews at UTD' },
+    quote: { text: 'A lot of the people were asking, ‘Do you think this size will fit?’', from: 'Club organizer interview' },
     facts: ['Collects 30 to 70 items per order', 'Chases missing sizes by text', 'Re-keys it all for the vendor'],
   },
 ];
@@ -172,6 +172,32 @@ function Tools() {
         <Icon.person size={28} />
         <span>One coach holds it all together, for 30 to 70 items per order</span>
       </R>
+    </div>
+  );
+}
+
+// ── interview quotes, verbatim from the empathy maps ─────────────
+const VOICES = [
+  { who: 'Club organizer', q: 'There is definitely that pain point because… the sizes are different.' },
+  { who: 'Club organizer', q: 'Not everyone [is] very responsive to those Google Forms.' },
+  { who: 'Club organizer', q: 'If I was really not sure, I… would run through ChatGPT.' },
+  { who: 'Athlete', q: 'You don’t know if something runs smaller or bigger, especially if it’s something that needs to be fitted.' },
+  { who: 'Athlete', q: 'My proportions does not fit exactly to sizing guide.' },
+  { who: 'Athlete', q: 'I use other items that [I] have purchased as references when picking what size to choose.', led: 'Became the reference-item fit check' },
+];
+function Voices() {
+  return (
+    <div className="pad col">
+      <Head lines={['In their own words']} />
+      <div className="vo">
+        {VOICES.map((v, i) => (
+          <R key={i} d={0.25 + i * 0.1} className={`vo-c${v.led ? ' led' : ''}`}>
+            <q>{v.q}</q>
+            <div className="vo-foot"><span className="d-tag">{v.who}</span>{v.led && <span className="vo-led"><Icon.arrow size={20} />{v.led}</span>}</div>
+          </R>
+        ))}
+      </div>
+      <R d={1.0} className="foot-note">Six interviews with club organizers, athletes and parents · quotes verbatim</R>
     </div>
   );
 }
@@ -797,6 +823,7 @@ export const SLIDES = [
   { id: 'jordan', theme: 'light', title: 'Meet Jordan', Body: Jordan },
   { id: 'tools', theme: 'light', title: 'Six tools', Body: Tools },
   sec(2),
+  { id: 'voices', theme: 'light', title: 'In their own words', Body: Voices },
   { id: 'research', theme: 'light', title: 'Research', Body: Research },
   { id: 'journeys', theme: 'light', title: 'User journeys', Body: Journeys },
   sec(3),

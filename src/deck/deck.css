@@ -797,3 +797,13 @@ button.art:hover .art-img.fan img:nth-child(3) { transform: translate(-22%, 12%)
 .jm-step.low q { color: var(--red); font-weight: 500; }
 .jm-step.low em { color: var(--red); font-weight: 600; }
 .jm-step.low span { color: inherit; }
+
+/* ── interview quotes ──────────────────────────────────────── */
+.vo { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 28px; margin-top: 52px; flex: 1; min-height: 0; max-height: 640px; }
+.vo-c { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 36px 38px 30px; border-radius: 26px; background: #f6f6f4; }
+.vo-c q { font-size: 32px; line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; }
+.vo-c q::before { content: '“'; color: var(--red); } .vo-c q::after { content: '”'; color: var(--red); }
+.vo-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.vo-c.led { background: var(--ink); color: #fff; }
+.vo-c.led .d-tag { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: transparent; }
+.vo-led { display: inline-flex; align-items: center; gap: 8px; font-size: 19px; color: #ff9aa8; font-weight: 500; }
