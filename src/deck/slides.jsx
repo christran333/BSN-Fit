@@ -521,20 +521,21 @@ function Pivots() {
           <AnimatePresence mode="wait" initial={false}>
             {shown.slice(0, 1).map((q) => (
               <motion.div key={q.n} className="pv-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease: EASE }}>
-              <div className="pv-change">
-                <span className="pv-from">{q.t.split(' → ')[0]}</span><Icon.arrow size={44} /><span className="pv-to">{q.t.split(' → ')[1]}</span>
+              {/* one grid for the heading and the screens: old over V1, arrow over arrow, new over Final */}
+              <div className="pv-grid">
+                <span className="pv-from">{q.t.split(' → ')[0]}</span>
+                <span className="pv-harrow"><Icon.arrow size={40} /></span>
+                <span className="pv-to">{q.t.split(' → ')[1]}</span>
                 <span className="pv-found"><b>What testing showed</b>{q.why}</span>
-              </div>
-              <div className="pv-pair">
                 <div className="pv-side pv-old">
                   <span className="vtag">Before · V1</span>
-                  {q.V1 ? <div className="wf-phone"><q.V1 /></div> : <div className="pv-desk"><img src={img(q.V1img)} alt="V1: desktop setup wireframe" /></div>}
+                  <div className="pv-shot">{q.V1 ? <div className="wf-phone"><q.V1 /></div> : <div className="pv-desk"><img src={img(q.V1img)} alt="V1: desktop setup wireframe" /></div>}</div>
                   <span className="pv-cap">{q.V1 ? 'Early concept, redrawn' : q.v1cap}</span>
                 </div>
                 <div className="pv-arrow"><Icon.arrow size={56} /></div>
                 <div className="pv-side">
                   <span className="vtag red">After · Final</span>
-                  <LivePhone path={q.v2} scale={0.56} live={false} label={`Final: ${q.t}`} />
+                  <div className="pv-shot"><LivePhone path={q.v2} scale={0.56} live={false} label={`Final: ${q.t}`} /></div>
                   <span className="pv-cap">{q.v2cap}</span>
                 </div>
               </div>
