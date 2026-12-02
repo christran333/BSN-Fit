@@ -494,8 +494,21 @@ const PIVOTS = [
   { n: 4, t: 'Long setup → Needs a look', why: 'Setup felt long; coaches need “Needs a look”.', src: 'Usability testing', V1img: 'v1-org-setup.webp', v1cap: 'Desktop setup, one long form', v2: '/coach', v2cap: 'The roster leads with who needs a look' },
 ];
 function Pivots() {
-  const [i, setI] = useState(0);
+  const ctl = useDeckCtl();
   const still = useStatic();
+  // arriving with the back arrow lands on the last pivot
+  const [i, setI] = useState(() => (ctl?.enteredFrom() < 0 ? PIVOTS.length - 1 : 0));
+  const cur = useRef(i); cur.current = i;
+  // next / back walk through the four pivots before leaving the slide
+  useEffect(() => {
+    if (!ctl) return undefined;
+    ctl.setInner((delta) => {
+      const k = cur.current + delta;
+      if (k < 0 || k >= PIVOTS.length) return false;
+      setI(k); return true;
+    });
+    return () => ctl.setInner(null);
+  }, [ctl]);
   const p = PIVOTS[i];
   const shown = still ? PIVOTS : [p];
   return (

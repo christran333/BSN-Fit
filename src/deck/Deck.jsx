@@ -76,16 +76,27 @@ export default function Deck() {
 
   const go = useCallback((i) => goRoute(`/deck/${Math.min(Math.max(i, 0), N - 1) + 1}`), []);
   // read the slide from the URL at the moment of the key press, so fast presses never use a stale number
-  const step = useCallback((delta) => go(indexFrom(window.location.hash.replace(/^#/, '')) + delta), [go]);
+  // a slide can take the arrow keys first (e.g. the pivots step through their four tabs): it returns true when it used the press
+  const inner = useRef(null);
+  const lastDir = useRef(1);
+  const step = useCallback((delta) => {
+    if (inner.current && inner.current(delta)) return;
+    lastDir.current = delta;
+    go(indexFrom(window.location.hash.replace(/^#/, '')) + delta);
+  }, [go]);
+  const setInner = useCallback((fn) => { inner.current = fn; }, []);
   const release = useCallback(() => {
     setDemo(false);
     if (document.activeElement?.tagName === 'IFRAME') document.activeElement.blur();
     window.focus();
   }, []);
-  const ctl = useMemo(() => ({ go, setDemo, release }), [go, release]);
+  const ctl = useMemo(() => ({ go, setDemo, release, setInner, enteredFrom: () => lastDir.current }), [go, release, setInner]);
 
   // normalise #/deck → #/deck/1
   useEffect(() => { if (!/^\/deck\/\d+$/.test(path)) go(index); }, [path]);
+
+  // only an arrow press sets the direction a slide is entered from; dots and links count as forward
+  useEffect(() => { lastDir.current = 1; }, [index]);
 
   // leaving a slide always returns the keyboard to the deck
   useEffect(() => { release(); }, [index]);
@@ -168,7 +179,7 @@ export default function Deck() {
               ))}
             </div>
             <span className="count">{String(index + 1).padStart(2, '0')} <em>/ {N}</em></span>
-            <button className="nav-btn" onClick={() => step(1)} disabled={index === N - 1} aria-label="Next slide"><Icon.right size={20} /></button>
+            <button className="nav-btn" onClick={() => step(1)} disabled={index === N - 1} aria-label="Next"><Icon.right size={20} /></button>
             <button className="nav-btn" onClick={toggleFullscreen} aria-label="Fullscreen (F)" title="Fullscreen (F)"><Icon.expand size={18} /></button>
           </nav>
 
