@@ -674,8 +674,8 @@ function PlayerData() {
 }
 
 // ── 11 · product film ───────────────────────────────────────────
-// played at 0.75× so each screen stays up long enough to read on a projector (26 s cut → about 35 s)
-const FILM_RATE = 0.75;
+// the v4 cut is already paced for a projector (39.5 s), so it plays at normal speed
+const FILM_RATE = 1;
 function Film() {
   const v = useRef(null);
   const [state, setState] = useState('idle'); // idle | playing | paused | ended
@@ -684,7 +684,7 @@ function Film() {
     <div className="pad col film">
       <div className="film-head">
         <div>
-          <Head lines={['Fit Check in 35 seconds']} />
+          <Head lines={['Fit Check in 40 seconds']} />
         </div>
       </div>
       <R d={0.35} y={40} className="film-box">
