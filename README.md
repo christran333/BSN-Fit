@@ -13,7 +13,7 @@ The root URL is a landing page with two ways in:
 | Route | What it is |
 |---|---|
 | `#/home` | Landing page: pick the presentation or the product |
-| `#/deck/1` … `#/deck/21` | The class presentation (deep link to any slide) |
+| `#/deck/1` … `#/deck/22` | The class presentation (deep link to any slide) |
 | `#/print` | Every slide, static, for printing or Save as PDF (backup) |
 | `#/coach`, `#/r/…`, `#/sms/…` | The Fit Check prototype (below) |
 

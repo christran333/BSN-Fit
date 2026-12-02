@@ -93,6 +93,8 @@ export const Icon = {
   explain: P(Ph.ChatCenteredText),
   confirm: P(Ph.CheckCircle),
   body: P(Ph.PersonArmsSpread, { weight: 'thin' }),
+  phone: P(Ph.DeviceMobile),
+  warn: P(Ph.WarningCircle),
 };
 
 export const Mark = ({ size = 40 }) => <img src={`${import.meta.env.BASE_URL}bsn-mark.png`} alt="" width={size} height={size} className="mark" />;

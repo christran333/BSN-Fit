@@ -22,13 +22,62 @@ function Title() {
         <R className="brand-row" y={10}><Mark size={44} /><span>Fit Check</span><i />BSN Sports × ATCM 4341</R>
         <div className="grow" />
         <Head as="h1" className="d-h1 xl" lines={['Fit Check']} d={0.15} />
-        <R d={0.6} className="d-lede on-dark title-lede">Getting team uniform sizes right the first time</R>
+        <R d={0.6} className="d-lede on-dark title-lede">A mobile web app for getting team uniform sizes right the first time</R>
         <div className="grow" />
         <R d={0.85} className="title-foot">
           <span>Seulgi Kim</span><span>Dung Nguyen</span><span>Christopher Tran</span>
           <em>ATCM 4341.501 · December 2026</em>
         </R>
       </div>
+    </div>
+  );
+}
+
+// ── the two people every order runs through ─────────────────────
+/* QUOTES: replace `text` with exact interview wording and set `exact: true`.
+   Until then the slide credits them as paraphrased, so nothing is presented as a verbatim quote that isn't one. */
+const PEOPLE_INTRO = [
+  {
+    key: 'athlete', photo: 'person-athlete.webp', icon: 'run', role: 'Athlete',
+    name: 'Jordan, 17', sub: `${TEAM.short} girls varsity`,
+    quote: { text: 'Every brand fits different, so I just guess and hope it’s right.', from: 'Athlete, club soccer', exact: false },
+    facts: ['Gets a text asking for a size', 'Can’t try anything on first', 'Custom jerseys can’t be returned'],
+  },
+  {
+    key: 'coach', photo: 'person-coach.webp', icon: 'whistle', role: 'Coach',
+    name: COACH, sub: 'Orders for the whole team',
+    quote: { text: 'Every season I copy everyone’s sizes into the vendor’s sheet by hand.', from: 'Organizer, club powerlifting', exact: false },
+    facts: ['Collects 30 to 70 items per order', 'Chases missing sizes by text', 'Re-keys it all for the vendor'],
+  },
+];
+function PersonPhoto({ file, icon }) {
+  const [ok, setOk] = useState(true);
+  const Ic = Icon[icon];
+  return (
+    <div className="pp-photo">
+      {ok ? <img src={img(file)} alt="" onError={() => setOk(false)} /> : (
+        <div className="pp-ph" style={{ backgroundImage: `url(${img('title-rack.webp')})` }}><span><Ic size={120} /></span></div>
+      )}
+    </div>
+  );
+}
+function People() {
+  return (
+    <div className="pad col people">
+      <Head lines={['Every team order runs through', 'an athlete and a coach']} />
+      <div className="pp-grid">
+        {PEOPLE_INTRO.map((p, i) => (
+          <R key={p.key} d={0.3 + i * 0.2} y={24} className="pp-card">
+            <PersonPhoto file={p.photo} icon={p.icon} />
+            <div className="pp-body">
+              <div className="pp-who"><span className="d-tag red">{p.role}</span><b>{p.name}</b><span>{p.sub}</span></div>
+              <blockquote className="pp-q">“{p.quote.text}”<cite>{p.quote.from}{p.quote.exact ? '' : ' · paraphrased from interviews'}</cite></blockquote>
+              <ul className="pp-facts">{p.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+            </div>
+          </R>
+        ))}
+      </div>
+      <R d={1.0} className="pp-foot"><Icon.phone size={26} /><span>We built Fit Check as a <b>mobile web app</b> for both of them. It opens from a text: no download, no account.</span></R>
     </div>
   );
 }
@@ -60,56 +109,70 @@ function Jordan() {
   );
 }
 
-// ── 03 · six tools ──────────────────────────────────────────────
-const TOOLS = [
-  [Icon.form, 'Forms', 'Collect sizes'],
-  [Icon.chat, 'Group chat', 'Chase and answer'],
-  [Icon.ruler, 'Size chart / AI', 'Guess the fit'],
-  [Icon.sheet, 'Spreadsheet', 'Reconcile'],
-  [Icon.template, 'Vendor template', 'Reformat'],
-  [Icon.store, 'Vendor portal', 'Submit'],
+// ── 03 · six tools, as messy as it really is ───────────────────
+function MiniForm() {
+  return (<div className="mw-form"><div className="mw-form-top" /><b>Eagles jersey sizes</b><span className="mw-req">* Required</span>
+    {['XS', 'S', 'M', 'L', 'XL'].map((x) => <div className="mw-radio" key={x}><i />{x}</div>)}</div>);
+}
+function MiniChat() {
+  const m = [['Kayla', 'what size r we doing??'], ['Jordan', 'between M and L 😭'], ['Dana', 'did anyone fill out the form'], ['Coach', 'SIZES DUE FRIDAY'], ['Mia’s mom', 'is youth L the same as adult S?']];
+  return <div className="mw-chat">{m.map(([w, t], i) => <div key={i} className={`mw-msg${w === 'Coach' ? ' me' : ''}`}><em>{w}</em>{t}</div>)}</div>;
+}
+function MiniChart() {
+  const r = [['S', '18"', '27"'], ['M', '20"', '28"'], ['L', '22"', '29"'], ['XL', '24"', '30"']];
+  return (<div className="mw-chart"><table><thead><tr><th>Size</th><th>Chest</th><th>Length</th></tr></thead><tbody>{r.map((x) => <tr key={x[0]}>{x.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody></table>
+    <div className="mw-ai"><span>AI</span>what jersey size if I’m 5′7″?</div></div>);
+}
+function MiniSheet() {
+  const r = [['Jordan Lee', 'M?'], ['Mia Torres', 'YL'], ['Kayla Brooks', ''], ['Dana Ortiz', 'L'], ['Maya Chen', 'S or M'], ['Sofia K.', '']];
+  return (<div className="mw-sheet"><div className="mw-row h"><span /><span>A</span><span>B</span></div>
+    {r.map(([n, z], i) => <div className="mw-row" key={n}><span>{i + 1}</span><span>{n}</span><span className={!z || /\?| or /.test(z) ? 'bad' : ''}>{z || '—'}</span></div>)}</div>);
+}
+function MiniTemplate() {
+  return (<div className="mw-tpl"><b>TEAM ORDER FORM</b><div className="mw-tpl-meta"><span>Style # ______</span><span>Color ______</span></div>
+    <div className="mw-tpl-grid">{['Name', 'No.', 'Size', 'Qty'].map((h) => <span key={h} className="h">{h}</span>)}{Array.from({ length: 16 }, (_, i) => <span key={i} />)}</div></div>);
+}
+function MiniPortal() {
+  return (<div className="mw-portal"><div className="mw-url">vendor-portal.com/orders/new</div><b>Upload roster</b><div className="mw-drop">roster_FINAL_v3.xlsx</div>
+    <div className="mw-err"><Icon.warn size={18} />3 rows are missing a size</div></div>);
+}
+const MESS = [
+  { k: 'Forms', ic: 'form', C: MiniForm, x: 30, y: 40, w: 300, r: -6 },
+  { k: 'Group chat', ic: 'chat', C: MiniChat, x: 300, y: 190, w: 330, r: 4 },
+  { k: 'Size chart / AI', ic: 'ruler', C: MiniChart, x: 640, y: 10, w: 330, r: -3 },
+  { k: 'Spreadsheet', ic: 'sheet', C: MiniSheet, x: 960, y: 230, w: 360, r: 5 },
+  { k: 'Vendor template', ic: 'template', C: MiniTemplate, x: 1300, y: 30, w: 330, r: 7 },
+  { k: 'Vendor portal', ic: 'store', C: MiniPortal, x: 640, y: 330, w: 330, r: -5 },
 ];
 function Tools() {
   const still = useStatic();
-  const W = 1664;
-  const tileW = 248;
-  const gap = (W - tileW * 6) / 5;
-  const cx = (i) => tileW / 2 + i * (tileW + gap);
+  // handoff lines, deliberately tangled: form → chat → chart → sheet → template → portal → back to chat
+  const tangle = 'M 180 260 C 260 520, 520 120, 470 330 S 760 -40, 800 170 S 1240 120, 1130 330 S 1500 -60, 1470 240 S 1180 640, 860 470 S 560 640, 470 420';
   return (
     <div className="pad col s-center">
       <Head lines={['Behind every team order,', 'a coach juggles six tools']} />
-      <div className="tools">
-        {TOOLS.map(([Ic, t, s], i) => (
-          <R key={t} d={0.3 + i * 0.08} className="tool" style={{ width: tileW }}>
-            <span className="tool-ic"><Ic size={44} /></span>
-            <b>{t}</b>
-            <span>{s}</span>
-          </R>
-        ))}
+      <div className="mess">
+        <svg className="mess-lines" viewBox="0 0 1664 600" aria-hidden="true">
+          <motion.path d={tangle} initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2.2, delay: at(1.4), ease: 'easeInOut' }} />
+        </svg>
+        {MESS.map(({ k, ic, C, x, y, w, r }, i) => {
+          const Ic = Icon[ic];
+          return (
+            <motion.div key={k} className="mw" style={{ left: x, top: y, width: w }}
+              initial={still ? false : { opacity: 0, y: -40, rotate: r * 2.5, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, rotate: r, scale: 1 }}
+              whileHover={{ rotate: 0, scale: 1.04, zIndex: 10 }}
+              transition={{ duration: 0.55, delay: still ? 0 : at(0.3 + i * 0.16), ease: EASE }}>
+              <div className="mw-bar"><Ic size={20} /><b>{k}</b><span className="mw-dots"><i /><i /><i /></span></div>
+              <div className="mw-body"><C /></div>
+            </motion.div>
+          );
+        })}
       </div>
-      {/* bracket: each tool drops to one rail, the rail flows to the centre, one stem down to the coach */}
-      <svg className="tool-lines" viewBox={`0 0 ${W} 112`} width={W} height={112} aria-hidden="true">
-        {TOOLS.map((_, i) => (
-          <motion.path key={i} d={`M ${cx(i)} 6 V 46`}
-            initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }}
-            transition={{ duration: 0.3, delay: at(1.1), ease: EASE }} />
-        ))}
-        {[[cx(0), W / 2], [cx(5), W / 2]].map(([from, to]) => (
-          <motion.path key={from} d={`M ${from} 46 H ${to}`}
-            initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }}
-            transition={{ duration: 0.45, delay: at(1.1) + 0.28, ease: EASE }} />
-        ))}
-        <motion.path d={`M ${W / 2} 46 V 98`}
-          initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }}
-          transition={{ duration: 0.25, delay: at(1.1) + 0.7, ease: EASE }} />
-        <motion.circle cx={W / 2} cy={100} r={7} className="node"
-          initial={still ? false : { scale: 0 }} animate={{ scale: 1 }} transition={{ delay: at(1.1) + 0.9, duration: 0.3, ease: EASE }} />
-      </svg>
-      <R d={1.6} className="banner tools-banner">
+      <R d={2.2} className="banner tools-banner">
         <Icon.person size={28} />
-        <span>One coach connects all six tools, for 30 to 70 items per order</span>
+        <span>One coach holds it all together, for 30 to 70 items per order</span>
       </R>
-      <R d={2.0} className="foot-note">Every handoff is a chance for an error</R>
     </div>
   );
 }
@@ -151,45 +214,71 @@ function Research() {
 }
 
 // ── 05 · journeys ───────────────────────────────────────────────
-function Curve({ steps, values, low, d }) {
+// v: how the person feels at that stage, 1 = confident, 0 = stressed
+const JOURNEYS = [
+  {
+    who: 'Athlete', q: '“Will this actually fit me?”', low: 1,
+    steps: [
+      ['Request', 'Coach texts for a size', 0.83],
+      ['Guess', 'No try-on, every brand fits different', 0.12],
+      ['Submit', 'Sends a best guess', 0.52],
+      ['Wait', 'Weeks until the order ships', 0.44],
+      ['Receive', 'The jerseys arrive', 0.68],
+      ['Surprise', 'Too tight or too baggy, no returns', 0.36],
+    ],
+  },
+  {
+    who: 'Coach', q: '“Did I get everyone’s size right?”', low: 2,
+    steps: [
+      ['Ask', 'Sends a form or a text', 0.9],
+      ['Chase', 'Follows up with who hasn’t answered', 0.5],
+      ['Resolve', 'Settles “M or L?” by guessing', 0.07],
+      ['Copy', 'Re-keys sizes into the vendor template', 0.36],
+      ['Confirm', 'Double-checks the order', 0.66],
+      ['Order', 'Submits and hopes it’s right', 0.82],
+    ],
+  },
+];
+const JW = 1380, JH = 150;
+function JourneyRow({ j, d }) {
   const still = useStatic();
-  const w = 720, h = 260, mx = 40;
-  const x = (i) => mx + (i * (w - mx * 2)) / (steps.length - 1);
-  const y = (v) => 30 + ((v - 345) / (460 - 345)) * (h - 70);
-  const path = values.map((v, i) => `${i ? 'L' : 'M'} ${x(i)} ${y(v)}`).join(' ');
+  const n = j.steps.length;
+  const x = (i) => ((i + 0.5) * JW) / n;
+  const y = (v) => 16 + (1 - v) * (JH - 32);
+  const path = j.steps.map((st, i) => `${i ? 'L' : 'M'} ${x(i)} ${y(st[2])}`).join(' ');
   return (
-    <svg viewBox={`0 0 ${w} ${h + 50}`} className="curve" aria-hidden="true">
-      <line x1={mx - 20} x2={w - mx + 20} y1={h} y2={h} className="axis" />
-      <motion.path d={path} className="cline" initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: at(d), ease: EASE }} />
-      {values.map((v, i) => (
-        <motion.g key={i} initial={still ? false : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: at(d) + 0.1 + i * 0.1, duration: 0.35, ease: EASE }} style={{ transformOrigin: `${x(i)}px ${y(v)}px` }}>
-          {i === low && <circle cx={x(i)} cy={y(v)} r={22} className="pulse" />}
-          <circle cx={x(i)} cy={y(v)} r={i === low ? 14 : 9} className={i === low ? 'cdot low' : 'cdot'} />
-        </motion.g>
-      ))}
-      {steps.map((s, i) => <text key={s} x={x(i)} y={h + 40} className={`clabel${i === low ? ' low' : ''}`}>{s}</text>)}
-    </svg>
+    <R d={d} className="jm-row">
+      <div className="jm-who"><span className="d-tag red">{j.who}</span><b>{j.q}</b></div>
+      <div className="jm-main">
+        <div className="jm-steps">
+          {j.steps.map(([t, s], i) => (
+            <div key={t} className={`jm-step${i === j.low ? ' low' : ''}`}><b>{t}</b><span>{s}</span></div>
+          ))}
+        </div>
+        <svg className="jm-curve" viewBox={`0 0 ${JW} ${JH}`} aria-hidden="true">
+          <line x1="0" x2={JW} y1={JH / 2} y2={JH / 2} className="mid" />
+          <motion.path d={path} className="cline" initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: at(d + 0.3), ease: EASE }} />
+          {j.steps.map((st, i) => (
+            <g key={i}>
+              {i === j.low && <circle cx={x(i)} cy={y(st[2])} r={24} className="pulse" />}
+              <circle cx={x(i)} cy={y(st[2])} r={i === j.low ? 13 : 8} className={i === j.low ? 'cdot low' : 'cdot'} />
+            </g>
+          ))}
+        </svg>
+        <div className="jm-axis"><span>Confident</span><span>Stressed</span></div>
+      </div>
+    </R>
   );
 }
 function Journeys() {
   return (
     <div className="pad col">
       <Head lines={['Both sides hit their low point at sizing']} />
-      <div className="journeys">
-        <R d={0.3} className="jr">
-          <div className="jr-k">Player</div>
-          <div className="jr-q">“Will this actually fit me?”</div>
-          <Curve steps={['Request', 'Guess', 'Submit', 'Hope', 'Receive', 'Surprise']} values={[365, 445, 400, 409, 382, 418]} low={1} d={0.6} />
-          <div className="jr-low"><b>Lowest point:</b> choosing a size with no try-on.</div>
-        </R>
-        <R d={0.45} className="jr">
-          <div className="jr-k">Organizer</div>
-          <div className="jr-q">“Did I get everyone’s size right?”</div>
-          <Curve steps={['Form', 'Chase', 'Resolve', 'Copy', 'Confirm', 'Order']} values={[355, 400, 452, 418, 382, 364]} low={2} d={0.9} />
-          <div className="jr-low"><b>Lowest point:</b> sizing guesswork with no tool to lean on.</div>
-        </R>
+      <div className="jm">
+        <JourneyRow j={JOURNEYS[0]} d={0.3} />
+        <JourneyRow j={JOURNEYS[1]} d={0.7} />
       </div>
-      <R d={2.2} className="banner red">Player doubt turns into follow-up work for the organizer</R>
+      <R d={2.0} className="banner red">Athlete doubt turns into follow-up work for the coach</R>
     </div>
   );
 }
@@ -243,8 +332,8 @@ function Iteration() {
       <div className="tl">
         <motion.div className="tl-line" initial={still ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: at(0.3), ease: EASE }} />
         {STAGES.map(([t, s], i) => (
-          <R key={t} d={0.35 + i * 0.14} y={10} className="tl-s">
-            <span className={`tl-dot${i === STAGES.length - 1 ? ' last' : ''}`} />
+          <R key={t} d={0.35 + i * 0.14} y={10} className={`tl-s${t.startsWith('Test') ? ' is-test' : ''}`}>
+            <span className={`tl-dot${i === STAGES.length - 1 ? ' last' : ''}${t.startsWith('Test') ? ' test' : ''}`} />
             <b>{t}</b>
             <span>{s}</span>
           </R>
@@ -358,9 +447,9 @@ function WireScore() {
   );
 }
 const PIVOTS = [
-  { n: 1, t: 'Camera → reference', why: 'Privacy and accuracy doubts.', src: 'Critique and testing', V1: WireCamera, v2: `/r/${DEMO_TOKEN}`, v2cap: 'Starts from a size and brand they know' },
-  { n: 2, t: 'Score → reasoning', why: 'Users asked what the % meant.', src: 'Usability testing', V1: WireScore, v2: '/r/sofia-k2r/done', v2cap: 'A size and the reasons, in plain words. No uncertain percentage.' },
-  { n: 3, t: 'Generic → tailored', why: 'Seven typed measurements nobody knows. Returning players and growing kids need their own paths.', src: 'Research', V1img: 'v1-dung-finder.webp', v1cap: 'Measurement fit finder, desktop', v2: '/r/mia-7kq', v2cap: 'A parent gets a growth check, built on last season’s data when we have it.' },
+  { n: 1, t: 'Camera → Reference', why: 'Privacy and accuracy doubts.', src: 'Critique and testing', V1: WireCamera, v2: `/r/${DEMO_TOKEN}`, v2cap: 'Starts from a size and brand they know' },
+  { n: 2, t: 'Score → Reasoning', why: 'Users asked what the % meant.', src: 'Usability testing', V1: WireScore, v2: '/r/sofia-k2r/done', v2cap: 'A size and the reasons, in plain words. No uncertain percentage.' },
+  { n: 3, t: 'Generic → Tailored', why: 'Seven typed measurements nobody knows. Returning players and growing kids need their own paths.', src: 'Research', V1img: 'v1-dung-finder.webp', v1cap: 'Measurement fit finder, desktop', v2: '/r/mia-7kq', v2cap: 'A parent gets a growth check, built on last season’s data when we have it.' },
   { n: 4, t: 'Long setup → Needs a look', why: 'Setup felt long; coaches need “Needs a look”.', src: 'Usability testing', V1img: 'v1-org-setup.webp', v1cap: 'Desktop setup, one long form', v2: '/coach', v2cap: 'The roster leads with who needs a look' },
 ];
 function Pivots() {
@@ -385,18 +474,24 @@ function Pivots() {
         <div className="pv-stage">
           <AnimatePresence mode="wait" initial={false}>
             {shown.slice(0, 1).map((q) => (
-              <motion.div key={q.n} className="pv-pair" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease: EASE }}>
-                <div className="pv-side">
-                  <span className="vtag">V1</span>
+              <motion.div key={q.n} className="pv-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease: EASE }}>
+              <div className="pv-change">
+                <span className="pv-from">{q.t.split(' → ')[0]}</span><Icon.arrow size={44} /><span className="pv-to">{q.t.split(' → ')[1]}</span>
+                <span className="pv-found"><b>What testing showed</b>{q.why}</span>
+              </div>
+              <div className="pv-pair">
+                <div className="pv-side pv-old">
+                  <span className="vtag">Before · V1</span>
                   {q.V1 ? <div className="wf-phone"><q.V1 /></div> : <div className="pv-desk"><img src={img(q.V1img)} alt="V1: desktop setup wireframe" /></div>}
                   <span className="pv-cap">{q.V1 ? 'Early concept, redrawn' : q.v1cap}</span>
                 </div>
                 <div className="pv-arrow"><Icon.arrow size={56} /></div>
                 <div className="pv-side">
-                  <span className="vtag red">Final</span>
-                  <LivePhone path={q.v2} scale={0.7} live={false} label={`Final: ${q.t}`} />
+                  <span className="vtag red">After · Final</span>
+                  <LivePhone path={q.v2} scale={0.56} live={false} label={`Final: ${q.t}`} />
                   <span className="pv-cap">{q.v2cap}</span>
                 </div>
+              </div>
               </motion.div>
             ))}
           </AnimatePresence>
@@ -525,15 +620,17 @@ function PlayerData() {
 }
 
 // ── 11 · product film ───────────────────────────────────────────
+// played at 0.75× so each screen stays up long enough to read on a projector (26 s cut → about 35 s)
+const FILM_RATE = 0.75;
 function Film() {
   const v = useRef(null);
   const [state, setState] = useState('idle'); // idle | playing | paused | ended
-  const play = () => { const el = v.current; if (!el) return; el.muted = false; el.play(); };
+  const play = () => { const el = v.current; if (!el) return; el.muted = false; el.playbackRate = FILM_RATE; el.play(); };
   return (
     <div className="pad col film">
       <div className="film-head">
         <div>
-          <Head lines={['Fit Check in 26 seconds']} />
+          <Head lines={['Fit Check in 35 seconds']} />
         </div>
       </div>
       <R d={0.35} y={40} className="film-box">
@@ -543,6 +640,7 @@ function Film() {
           poster={img('fitcheck-film-poster.jpg')}
           playsInline
           preload="auto"
+          onLoadedMetadata={(e) => { e.currentTarget.defaultPlaybackRate = FILM_RATE; e.currentTarget.playbackRate = FILM_RATE; }}
           controls={state !== 'idle'}
           onPlay={() => setState('playing')}
           onPause={(e) => setState(e.currentTarget.ended ? 'ended' : 'paused')}
@@ -660,7 +758,7 @@ const SECTIONS = [
   { t: 'What we learned', s: 'Six interviews and two journey maps' },
   { t: 'The problem', s: 'Where sizing breaks down' },
   { t: 'How we got here', s: 'Four rounds of changes from testing' },
-  { t: 'What we built', s: 'A sizing flow for the whole team' },
+  { t: 'What we built', s: 'A mobile web app for the whole team’s sizing' },
 ];
 function section(n) {
   const { t, s: sub } = SECTIONS[n - 1];
@@ -694,6 +792,7 @@ const sec = (n) => ({ id: `section-${n}`, theme: 'dark', title: SECTIONS[n - 1].
 export const SLIDES = [
   { id: 'title', theme: 'dark', title: 'Title', Body: Title },
   sec(1),
+  { id: 'people', theme: 'light', title: 'An athlete and a coach', Body: People },
   { id: 'jordan', theme: 'light', title: 'Meet Jordan', Body: Jordan },
   { id: 'tools', theme: 'light', title: 'Six tools', Body: Tools },
   sec(2),
