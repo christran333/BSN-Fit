@@ -9,7 +9,7 @@ import { useDeckCtl, useStatic } from './context.js';
 // `live={false}` makes a still: same real screen, no input.
 const W = 430;
 const H = 884;
-const src = (path) => `${import.meta.env.BASE_URL}?embed=1#${path}`;
+const src = (path) => `${import.meta.env.BASE_URL}index.html?embed=1#${path}`;
 
 const LivePhone = forwardRef(function LivePhone({ path, scale = 1, live = true, onRoute, className = '', label }, ref) {
   const frame = useRef(null);
