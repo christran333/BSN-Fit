@@ -49,16 +49,8 @@ const PEOPLE_INTRO = [
     facts: ['Collects 30 to 70 items per order', 'Chases missing sizes by text', 'Re-keys it all for the vendor'],
   },
 ];
-function PersonPhoto({ file, icon }) {
-  const [ok, setOk] = useState(true);
-  const Ic = Icon[icon];
-  return (
-    <div className="pp-photo">
-      {ok ? <img src={img(file)} alt="" onError={() => setOk(false)} /> : (
-        <div className="pp-ph" style={{ backgroundImage: `url(${img('title-rack.webp')})` }}><span><Ic size={120} /></span></div>
-      )}
-    </div>
-  );
+function PersonPhoto({ file }) {
+  return <div className="pp-photo"><img src={img(file)} alt="" /></div>;
 }
 function People() {
   return (
@@ -67,7 +59,7 @@ function People() {
       <div className="pp-grid">
         {PEOPLE_INTRO.map((p, i) => (
           <R key={p.key} d={0.3 + i * 0.2} y={24} className="pp-card">
-            <PersonPhoto file={p.photo} icon={p.icon} />
+            <PersonPhoto file={p.photo} />
             <div className="pp-body">
               <div className="pp-who"><span className="d-tag red">{p.role}</span><b>{p.name}</b><span>{p.sub}</span></div>
               <blockquote className="pp-q">“{p.quote.text}”<cite>{p.quote.from}</cite></blockquote>
