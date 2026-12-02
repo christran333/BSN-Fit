@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { R, Head, Icon, Mark, EASE, at, DUR } from './ui.jsx';
 import LivePhone from './LivePhone.jsx';
@@ -270,9 +270,18 @@ const JOURNEYS = [
     ],
   },
 ];
-const JW = 1380, JH = 104;
+const JH = 104;
 function JourneyRow({ j, d }) {
   const still = useStatic();
+  // the chart spans the whole row, so measure it (canvas width changes with the window shape)
+  const box = useRef(null);
+  const [JW, setJW] = useState(1380);
+  useLayoutEffect(() => {
+    const el = box.current; if (!el) return undefined;
+    const ro = new ResizeObserver(() => setJW(el.offsetWidth || 1380));
+    ro.observe(el); setJW(el.offsetWidth || 1380);
+    return () => ro.disconnect();
+  }, []);
   const n = j.steps.length;
   const x = (i) => ((i + 0.5) * JW) / n;
   const y = (v) => 14 + (1 - v) * (JH - 28);
@@ -281,7 +290,7 @@ function JourneyRow({ j, d }) {
   return (
     <R d={d} className="jm-row">
       <div className="jm-who"><span className="d-tag red">{j.who}</span><b>Lowest at {j.steps[j.low][0].toLowerCase()}</b><span>{j.lowWhy}</span></div>
-      <div className="jm-main">
+      <div className="jm-main" ref={box}>
         <svg className="jm-curve" viewBox={`0 0 ${JW} ${JH}`} aria-hidden="true">
           <line x1="0" x2={JW} y1={JH / 2} y2={JH / 2} className="mid" />
           <motion.path d={path} className="cline" initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, delay: at(d + 0.3), ease: EASE }} />
